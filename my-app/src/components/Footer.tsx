@@ -110,6 +110,39 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const footerRef = useRef<HTMLElement>(null);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [newsletterMsg, setNewsletterMsg] = useState('');
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setNewsletterStatus('loading');
+    setNewsletterMsg('');
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          enquiryType: 'newsletter',
+          name: newsletterEmail.split('@')[0] || 'Newsletter Subscriber',
+          email: newsletterEmail,
+          service: 'Newsletter',
+          message: 'Subscribed via website footer.',
+          sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
+          consentAccepted: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Subscription failed');
+      setNewsletterStatus('done');
+      setNewsletterMsg('Subscribed successfully.');
+      setNewsletterEmail('');
+    } catch (err) {
+      setNewsletterStatus('error');
+      setNewsletterMsg(err instanceof Error ? err.message : 'Unable to subscribe.');
+    }
+  };
 
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -183,7 +216,10 @@ export default function Footer() {
               <p className="font-[family-name:var(--font-nunito)] mt-7 max-w-[330px] text-[17px] leading-[1.8] text-white/75 sm:mt-9 sm:text-[20px]">
                 Subscribe to our newsletter and stay updated with the latest insights.
               </p>
-              <form className="mt-7 flex h-[58px] w-full max-w-[305px] overflow-hidden rounded-lg border border-white/25 bg-white/5 backdrop-blur-sm transition-colors duration-200 focus-within:border-white/60 sm:mt-8 sm:h-[68px]">
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="mt-7 flex h-[58px] w-full max-w-[305px] overflow-hidden rounded-lg border border-white/25 bg-white/5 backdrop-blur-sm transition-colors duration-200 focus-within:border-white/60 sm:mt-8 sm:h-[68px]"
+              >
                 <label htmlFor="footer-email" className="sr-only">
                   Email address
                 </label>
@@ -191,18 +227,26 @@ export default function Footer() {
                   id="footer-email"
                   name="email"
                   type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
                   className="font-[family-name:var(--font-nunito)] min-w-0 flex-1 bg-transparent px-5 text-[16px] text-white outline-none placeholder:text-white/45 sm:text-[18px]"
                 />
                 <button
                   type="submit"
-                  className="inline-flex w-[52px] shrink-0 items-center justify-center bg-white/10 text-white transition-colors duration-200 hover:bg-white hover:text-black sm:w-[58px]"
+                  disabled={newsletterStatus === 'loading'}
+                  className="inline-flex w-[52px] shrink-0 items-center justify-center bg-white/10 text-white transition-colors duration-200 hover:bg-white hover:text-black sm:w-[58px] disabled:opacity-50"
                   aria-label="Subscribe to newsletter"
                 >
                   <Send className="h-5 w-5 fill-current stroke-[2.2] sm:h-6 sm:w-6" aria-hidden="true" />
                 </button>
               </form>
+              {newsletterMsg && (
+                <p className={`mt-2 text-xs ${newsletterStatus === 'error' ? 'text-red-400' : 'text-emerald-400'}`}>
+                  {newsletterMsg}
+                </p>
+              )}
             </section>
           </div>
 

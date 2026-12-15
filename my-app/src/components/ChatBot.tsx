@@ -128,20 +128,40 @@ export default function ChatBot() {
     setIsSubmitting(true);
 
     try {
-      // Prepare EmailJS template parameters
-      const templateParams = {
-        chatbot_phone: phoneNumber,
-        chatbot_service: selectedService,
-        time: new Date().toLocaleString(),
-      };
+      // Capture callback request inside GrowthOS CRM
+      const crmRes = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          enquiryType: 'chatbot_callback',
+          name: `Website Visitor (${phoneNumber})`,
+          phone: phoneNumber,
+          service: selectedService || 'General Consultation',
+          message: `Callback requested via website chatbot for ${selectedService || 'General Consultation'}.`,
+          sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
+          consentAccepted: callbackConsent,
+        }),
+      });
+      if (!crmRes.ok) {
+        const errData = await crmRes.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed to log callback request');
+      }
 
-      // Send email using EmailJS with chatbot-specific template ID
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "",
-        process.env.NEXT_PUBLIC_EMAILJS_CHATBOT_TEMPLATE_ID || "",
-        templateParams,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ""
-      );
+      // Optional EmailJS fallback if configured
+      if (process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID && process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY) {
+        await emailjs
+          .send(
+            process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+            process.env.NEXT_PUBLIC_EMAILJS_CHATBOT_TEMPLATE_ID || '',
+            {
+              chatbot_phone: phoneNumber,
+              chatbot_service: selectedService,
+              time: new Date().toLocaleString(),
+            },
+            process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+          )
+          .catch(() => {});
+      }
 
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),

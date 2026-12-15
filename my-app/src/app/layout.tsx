@@ -2,12 +2,8 @@ import type { Metadata } from 'next';
 import { Inter, Poppins, Oswald, Nunito } from 'next/font/google';
 import './globals.css';
 import { GTMProvider, GTMNoScript } from '@/components/GTMProvider';
-import Footer from '@/components/Footer';
 import { OrganizationSchema, WebSiteSchema, LocalBusinessSchema } from '@/components/JsonLd';
-import DeferredWidgets from '@/components/DeferredWidgets';
-import CookieConsentBanner from '@/components/CookieConsentBanner';
-import ConsentControlledSpeedInsights from '@/components/ConsentControlledSpeedInsights';
-import { SiteMotion } from '@/components/SiteMotion';
+import PublicShell from '@/components/PublicShell';
 
 
 // Configure fonts
@@ -136,15 +132,9 @@ export default function RootLayout({
         <WebSiteSchema />
         <LocalBusinessSchema />
       </head>
-      <body className={`${inter.variable} ${poppins.variable} ${oswald.variable} ${nunito.variable} font-sans antialiased text-gray-900 bg-white flex flex-col min-h-screen`}>
+      <body className={`${inter.variable} ${poppins.variable} ${oswald.variable} ${nunito.variable} font-sans antialiased text-gray-900 bg-white`}>
         <GTMNoScript />
-        <main className="flex-grow">
-          <SiteMotion>{children}</SiteMotion>
-        </main>
-        <Footer />
-        <DeferredWidgets />
-        <CookieConsentBanner />
-        <ConsentControlledSpeedInsights />
+        <PublicShell>{children}</PublicShell>
       </body>
     </html>
   );

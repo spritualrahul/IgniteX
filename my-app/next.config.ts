@@ -20,6 +20,7 @@ const nextConfig = {
     NEXT_PUBLIC_SITE_URL: 'https://www.ignitexsolution.com',
   },
   reactStrictMode: true,
+  serverExternalPackages: ['pg', 'node:sqlite'],
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   generateEtags: true,

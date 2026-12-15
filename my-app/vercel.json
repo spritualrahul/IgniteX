@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/lead-hunter",
+      "schedule": "30 2 * * *"
+    }
+  ]
+}

@@ -7,6 +7,9 @@ import {
   formatDate,
   formatTime,
 } from '@/lib/email';
+import { dbExecute, newId, nowIso } from '@/lib/db';
+import { generateRecordCode, normalizeEmail, normalizePhone } from '@/lib/crm/codes';
+import { logActivity, notifyAdminsAndOwners } from '@/lib/crm/activity';
 
 // ── Simple rate limiting ───────────────────────────────────────────────
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -188,6 +191,79 @@ export async function POST(req: NextRequest) {
     ];
 
     await Promise.allSettled(notificationPromises);
+
+    // Record consultation booking inside GrowthOS CRM
+    try {
+      const leadId = newId();
+      const leadCode = generateRecordCode('ENQ');
+      const now = nowIso();
+      await dbExecute(
+        `INSERT INTO leads (
+          id, lead_code, full_name, contact_person, email, phone, interested_service,
+          source_key, source_page, enquiry_type, form_payload_json, priority, status,
+          notes, consent_given, consent_timestamp, next_follow_up_at, created_at, updated_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)`,
+        [
+          leadId,
+          leadCode,
+          data.name,
+          data.name,
+          normalizeEmail(data.email),
+          normalizePhone(data.phone),
+          data.service,
+          'website_consultation',
+          '/contact?tab=meeting',
+          'consultation',
+          JSON.stringify({
+            date: data.date,
+            time: data.time,
+            meetLink: meeting.meetLink,
+            eventId: meeting.eventId,
+          }),
+          'High',
+          'Meeting Scheduled',
+          data.message || null,
+          true,
+          now,
+          `${data.date}T${data.time}:00+05:30`,
+          now,
+          now,
+        ]
+      );
+
+      await dbExecute(
+        `INSERT INTO follow_ups (id, lead_id, title, description, due_date, due_time, follow_up_type, priority, status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        [
+          newId(),
+          leadId,
+          `Google Meet Consultation — ${data.name}`,
+          `Meet Link: ${meeting.meetLink} | Service: ${data.service}`,
+          data.date,
+          data.time,
+          'Meeting',
+          'High',
+          'Scheduled',
+        ]
+      );
+
+      await logActivity({
+        entityType: 'lead',
+        entityId: leadId,
+        activityType: 'meeting',
+        title: `Consultation scheduled for ${data.date} at ${data.time}`,
+        description: `Google Meet created: ${meeting.meetLink}`,
+      });
+
+      await notifyAdminsAndOwners({
+        type: 'meeting_scheduled',
+        title: `Consultation Booked: ${data.name}`,
+        message: `${data.service} on ${data.date} at ${data.time}`,
+        linkUrl: `/dashboard/leads/${leadId}`,
+      });
+    } catch (crmErr) {
+      console.error('Failed to sync meeting booking to CRM:', crmErr);
+    }
 
     return NextResponse.json(
       {

@@ -3,6 +3,10 @@ User-agent: *
 Allow: /
 Disallow: /admin/*
 Disallow: /api/*
+Disallow: /dashboard/*
+Disallow: /login
+Disallow: /reset-password
+Disallow: /setup
 
 # Host
 Host: https://www.ignitexsolution.com
