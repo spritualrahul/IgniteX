@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     'custom website development company',
     'ecommerce website development',
     'landing page development',
-    'business website development',
-    'school website development',
-    'restaurant website design',
-    'website development agency India',
+    'Salesforce development agency India',
+    'technical SEO services India',
+    'website developer Jamshedpur Ranchi Dhanbad Chaibasa Seraikela',
+    'international website development agency',
   ],
   alternates: {
     canonical: 'https://www.ignitexsolution.com',
@@ -74,6 +74,16 @@ export default function Home() {
         name="Custom Web Application Development"
         description="Scalable web applications, client portals, CRM systems, and AI-assisted business tools built with React, Next.js, and PostgreSQL."
         url="https://www.ignitexsolution.com/web-application-development"
+      />
+      <ServiceSchema
+        name="Salesforce Development & CRM Integration"
+        description="Salesforce Sales & Service Cloud setup, Lightning Web Components, Apex automation, and website-to-Salesforce API integrations."
+        url="https://www.ignitexsolution.com/salesforce-development"
+      />
+      <ServiceSchema
+        name="Technical & Local SEO Services"
+        description="Technical SEO, local search optimization, Schema.org structured data, and international organic growth for businesses across Jharkhand, India, and worldwide."
+        url="https://www.ignitexsolution.com/services/seo-services"
       />
 
       <FAQSchema

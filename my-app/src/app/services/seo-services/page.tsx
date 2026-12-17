@@ -5,28 +5,26 @@ import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-  title: 'SEO Services in Jamshedpur — Rank Higher, Get More Customers',
+  title: 'SEO Services in Jamshedpur, Jharkhand, India & Global | IgniteX',
   description:
-    'IgniteX offers expert SEO services in Jamshedpur — technical SEO, local SEO, keyword research, on-page optimization, and link building. Drive organic traffic and dominate search rankings.',
+    'Technical SEO, local SEO for Jamshedpur, Ranchi, Dhanbad, Chaibasa, and Seraikela, and international search optimization across India, USA, UK, UAE, and Europe.',
   keywords: [
     'SEO services Jamshedpur',
-    'SEO agency Jamshedpur',
-    'local SEO Jamshedpur',
-    'technical SEO India',
-    'search engine optimization Jharkhand',
-    'best SEO company Jamshedpur',
+    'SEO agency Ranchi Dhanbad Chaibasa Seraikela',
+    'local SEO Jharkhand',
+    'technical SEO agency India',
+    'international SEO services',
+    'Core Web Vitals and Schema SEO',
     'organic traffic growth',
-    'keyword ranking services',
-    'SEO audit Jamshedpur',
-    'on-page SEO optimization',
+    'SEO audit India',
   ],
   alternates: {
     canonical: 'https://www.ignitexsolution.com/services/seo-services',
   },
   openGraph: {
-    title: 'SEO Services Jamshedpur | IgniteX — Rank #1 on Google',
+    title: 'Technical, Local & International SEO Services | IgniteX',
     description:
-      'Get your business to the top of Google with proven SEO strategies. IgniteX delivers technical SEO, local SEO, and content optimization for businesses in Jamshedpur and across India.',
+      'Drive qualified organic search traffic with technical SEO, Schema markup, local optimization across Jharkhand, and international search strategy.',
     url: 'https://www.ignitexsolution.com/services/seo-services',
     siteName: 'IgniteX',
     images: [
@@ -34,7 +32,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'SEO Services Jamshedpur — IgniteX',
+        alt: 'Technical, Local & International SEO Services — IgniteX',
       },
     ],
     locale: 'en_US',
@@ -42,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SEO Services Jamshedpur | IgniteX',
+    title: 'Technical, Local & International SEO Services | IgniteX',
     description:
-      'Dominate search rankings with IgniteX SEO services in Jamshedpur. Technical SEO, local SEO, and content strategy.',
+      'Technical SEO, Core Web Vitals optimization, and local/international search growth by IgniteX.',
     images: ['/images/twitter-image.jpg'],
     creator: '@ignitex',
   },
@@ -52,13 +50,13 @@ export const metadata: Metadata = {
 
 const benefits = [
   'Complete technical SEO audit and fixes (Core Web Vitals, crawlability, schema)',
-  'Keyword research targeting high-intent, local Jamshedpur searches',
-  'On-page optimization — titles, meta tags, headings, content structure',
-  'Local SEO — Google Business Profile optimization and local citations',
-  'High-authority backlink building from relevant industry sources',
-  'Monthly ranking reports and transparent performance dashboards',
-  'Competitor gap analysis to find quick-win opportunities',
-  'Content strategy aligned to your target buyer journey',
+  'Keyword research targeting high-intent local (Jamshedpur, Ranchi, Dhanbad, Chaibasa, Seraikela) and global searches',
+  'On-page optimization — titles, meta tags, headings, canonicals, and internal linking',
+  'Local SEO — Google Business Profile optimization and consistent regional citations',
+  'High-authority content and digital PR outreach from relevant industry publications',
+  'Monthly ranking reports and transparent Search Console & GA4 dashboards',
+  'Competitor gap analysis to find high-converting search opportunities',
+  'Content strategy aligned to your target buyer journey across India and international markets',
 ];
 
 const process = [
@@ -118,25 +116,25 @@ export default function SeoServicesPage() {
         <Navbar />
 
         {/* Hero */}
-        <section className="pt-32 pb-20 px-4 md:px-8 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
-          <div className="max-w-6xl mx-auto text-center">
-            <span className="inline-block text-red-400 text-sm font-semibold tracking-widest uppercase mb-4">
-              SEO Services · Jamshedpur
+        <section className="pt-28 pb-16 px-4 md:px-8 bg-gradient-to-b from-slate-50/80 via-white to-white border-b border-slate-100">
+          <div className="max-w-5xl mx-auto text-center">
+            <span className="inline-block text-red-600 text-xs font-bold tracking-[0.2em] uppercase mb-3">
+              Technical, Local &amp; Global SEO Services
             </span>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              SEO Services in{' '}
-              <span className="text-red-500">Jamshedpur</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-950 mb-5 leading-tight tracking-tight">
+              SEO Built for{' '}
+              <span className="text-red-600">Jharkhand, India &amp; Global Search</span>
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-              Get your business to the top of Google. We deliver proven, white-hat SEO strategies —
-              technical optimization, local SEO, and content that ranks — so your customers find you
-              before they find your competitors.
+            <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto mb-8 leading-relaxed">
+              From local visibility in Jamshedpur, Ranchi, Dhanbad, Chaibasa, and Seraikela to national and
+              international search campaigns—we combine Core Web Vitals engineering, Schema markup, and buyer-intent
+              content that earns qualified organic traffic.
             </p>
             <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-4 rounded-lg transition-colors text-lg"
+              href="/contact?service=SEO+Services"
+              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors text-base shadow-xs"
             >
-              Get a Free SEO Audit <ArrowRight size={20} />
+              Request a Technical SEO Audit <ArrowRight size={18} />
             </Link>
           </div>
         </section>
@@ -210,20 +208,19 @@ export default function SeoServicesPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 px-4 md:px-8 bg-red-600 text-white">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Rank #1 on Google?
+        <section className="py-16 px-4 md:px-8 bg-white border-t border-slate-100">
+          <div className="max-w-4xl mx-auto rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-red-50/45 p-8 sm:p-12 text-center shadow-sm">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-950 mb-4 tracking-tight">
+              Ready to Grow Qualified Organic Search Traffic?
             </h2>
-            <p className="text-xl text-red-100 mb-8 max-w-2xl mx-auto">
-              Get a free SEO audit worth ₹5,000 — we&apos;ll show you exactly what&apos;s holding
-              your site back and how to fix it.
+            <p className="text-base sm:text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
+              Request a structured technical SEO audit covering speed, indexing, structured data, and local or international keyword opportunities.
             </p>
             <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-white text-red-600 hover:bg-red-50 font-semibold px-8 py-4 rounded-lg transition-colors text-lg"
+              href="/contact?service=SEO+Services"
+              className="inline-flex items-center gap-2 bg-red-600 text-white hover:bg-red-700 font-semibold px-7 py-3.5 rounded-xl transition-colors text-base"
             >
-              Start Your SEO Journey <ArrowRight size={20} />
+              Start Your SEO Audit <ArrowRight size={18} />
             </Link>
           </div>
         </section>

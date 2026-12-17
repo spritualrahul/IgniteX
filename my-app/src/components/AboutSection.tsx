@@ -241,7 +241,11 @@ export default function AboutSection() {
             className="lg:col-span-5 flex flex-col items-center justify-center"
           >
             <div className="w-full max-w-[460px] flex items-center justify-center">
-              <DotLottieReact src="/f7Z6wdk9pT.lottie" loop autoplay />
+              <DotLottieReact
+                src="https://lottie.host/3ca268ef-3a48-4e19-9797-e272d265fd57/gvleetvKoK.lottie"
+                loop
+                autoplay
+              />
             </div>
             <p className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-slate-500">
               <Globe2 className="w-3.5 h-3.5 text-red-600" />

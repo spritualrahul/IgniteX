@@ -291,7 +291,7 @@ export default function HomeAgencySections() {
                 Why Organizations Work With IgniteX
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Headquartered in Jamshedpur, Jharkhand, we work directly with businesses and institutions across Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata, and Ranchi, as well as clients in Europe, the USA, UK, UAE, Canada, Australia, and Singapore.
+                Headquartered in Jamshedpur, Jharkhand, we partner directly with businesses across Ranchi, Dhanbad, Chaibasa, and Seraikela, major Indian hubs including Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, and Kolkata, and international organizations across the USA, UK, UAE, Canada, Australia, Singapore, and Europe.
               </p>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-white border border-slate-100">
@@ -328,8 +328,8 @@ export default function HomeAgencySections() {
                 },
                 {
                   icon: Sparkles,
-                  title: 'Optional SEO, Ads & AI Growth',
-                  body: 'Once your website foundation is fast and trustworthy, seamlessly layer SEO, ads, or workflow automation.',
+                  title: 'SEO, Salesforce CRM & AI Growth',
+                  body: 'Once your website foundation is fast and trustworthy, layer technical SEO, Salesforce CRM sync, or AI workflow automation.',
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -346,6 +346,30 @@ export default function HomeAgencySections() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+          {/* Regional, National & International Coverage Strip */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 border-t border-slate-100 pt-10">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-600">Jharkhand &amp; Regional</p>
+              <h3 className="mt-1.5 text-base font-bold text-slate-950">Jamshedpur · Ranchi · Dhanbad · Chaibasa · Seraikela</h3>
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Dedicated website development, local SEO, and CRM solutions for industrial suppliers, schools, clinics, and hospitality businesses across the Kolhan &amp; Jharkhand belt.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-600">Pan-India Delivery</p>
+              <h3 className="mt-1.5 text-base font-bold text-slate-950">Delhi NCR · Mumbai · Bengaluru · Hyderabad · Pune · Chennai · Kolkata</h3>
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Custom Next.js websites, e-commerce storefronts, and Salesforce integrations built for high-growth Indian startups, D2C brands, and enterprises.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-600">International Markets</p>
+              <h3 className="mt-1.5 text-base font-bold text-slate-950">USA · UK · UAE · Canada · Australia · Singapore · Europe</h3>
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Time-zone aligned remote collaboration, global technical SEO standards, and multi-currency e-commerce or corporate builds proven across European and Irish launches.
+              </p>
             </div>
           </div>
         </div>
