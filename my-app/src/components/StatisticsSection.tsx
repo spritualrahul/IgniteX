@@ -117,10 +117,10 @@ const StatisticsSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionMotion(sectionRef, '[data-stat-grid] > *');
   const stats: Stat[] = [
-    { value: 50, suffix: '+', label: 'Projects Delivered', fill: 58 },
-    { value: 98, suffix: '%', label: 'Client Satisfaction', fill: 98 },
-    { value: 80, suffix: '%', label: 'Average ROI Boost', fill: 80 },
-    { value: 24, suffix: '/7', label: 'Priority Support', fill: 100 },
+    { value: 14, suffix: '+', label: 'Website & Portal Specialties', fill: 82 },
+    { value: 6, suffix: '', label: 'Verified Live Case Studies', fill: 76 },
+    { value: 15, suffix: '', label: 'Industries Served', fill: 88 },
+    { value: 100, suffix: '%', label: 'Mobile & SEO Built-In', fill: 100 },
   ];
 
   return (
@@ -132,16 +132,16 @@ const StatisticsSection = () => {
             className="text-red-500 text-sm font-semibold tracking-[0.2em] uppercase"
             style={{ fontFamily: LABEL_FONT }}
           >
-            Impact
+            Capabilities
           </span>
           <h2
             className="text-4xl md:text-5xl font-semibold mt-3 mb-4 text-gray-900"
             style={{ fontFamily: DISPLAY_FONT }}
           >
-            By the numbers
+            Built for global digital standards
           </h2>
           <p className="text-lg text-gray-500 leading-relaxed">
-            Our journey in numbers - showcasing our growth and impact in the digital world.
+            Focused web architecture spanning custom business websites, industry portals, e-commerce stores, and technical SEO foundations.
           </p>
         </div>
 

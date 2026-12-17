@@ -10,25 +10,13 @@ interface BlogShareAndProgressProps {
   description: string;
 }
 
-export function BlogShareAndProgress({ title, slug }: BlogShareAndProgressProps) {
-  const [scrollProgress, setScrollProgress] = useState(0);
+export function BlogShareAndProgress({ title }: BlogShareAndProgressProps) {
   const [copied, setCopied] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
 
   useEffect(() => {
     setShareUrl(window.location.href);
-
-    const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        const currentProgress = (window.scrollY / totalScroll) * 100;
-        setScrollProgress(currentProgress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [slug]);
+  }, []);
 
   const copyToClipboard = async () => {
     try {
@@ -67,15 +55,6 @@ export function BlogShareAndProgress({ title, slug }: BlogShareAndProgressProps)
 
   return (
     <>
-      {/* Top Fixed Reading Progress Bar */}
-      <div className="fixed top-20 left-0 right-0 h-1.5 bg-gray-100 z-50 pointer-events-none">
-        <motion.div
-          className="h-full bg-blue-600 origin-left"
-          style={{ width: `${scrollProgress}%` }}
-          layoutId="scroll-progress-bar"
-        />
-      </div>
-
       {/* Share Actions - Left Floating Sidebar on Desktop */}
       <div className="hidden lg:block fixed left-10 top-1/3 z-40">
         <div className="flex flex-col items-center gap-3 bg-white p-3.5 rounded-2xl shadow-md border border-gray-100">

@@ -239,6 +239,7 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
 export const SERVICE_OPTIONS = [
   'Web Development',
+  'Salesforce & CRM Solutions',
   'SEO Services',
   'Digital Marketing',
   'AI & Automation',

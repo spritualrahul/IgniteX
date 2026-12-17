@@ -401,7 +401,7 @@ const TeamSection = () => {
             </p>
             <a
               href="/contact"
-              className="mt-10 inline-flex h-[52px] items-center gap-3 rounded-[8px] bg-slate-950 px-[20px] text-[14px] font-extrabold text-white shadow-[0_18px_35px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+              className="mt-10 inline-flex h-[52px] items-center gap-3 rounded-[8px] bg-red-600 px-[20px] text-[14px] font-extrabold text-white shadow-[0_18px_35px_rgba(220,38,38,0.22)] transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
             >
               Work With Us
               <ArrowUpRight className="h-4 w-4" strokeWidth={2.4} />

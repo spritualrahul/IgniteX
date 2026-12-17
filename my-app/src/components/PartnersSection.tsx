@@ -4,79 +4,131 @@ import Image from 'next/image';
 import { useRef } from 'react';
 import { useSectionMotion } from './useSectionMotion';
 
+interface PartnerItem {
+  name: string;
+  logo: string;
+  alt: string;
+  scale?: number;
+}
+
+const ROW_ONE_PARTNERS: PartnerItem[] = [
+  { name: 'Tata Foundation', logo: '/images/partners/tata-foundation.svg', alt: 'Tata Foundation' },
+  { name: 'Bharat CFD Solution', logo: '/images/partners/bharat-cfd.svg', alt: 'Bharat CFD Solution', scale: 1.28 },
+  { name: 'Nivas by MB Furnishing', logo: '/images/partners/nivas-mb-furnishing.svg', alt: 'Nivas by MB Furnishing', scale: 1.18 },
+  { name: 'Kalam Study Hall', logo: '/images/partners/kalam.png', alt: 'Kalam Study Hall' },
+  { name: 'CHES Chennai', logo: '/images/partners/ches.jpeg', alt: 'CHES Chennai' },
+  { name: 'Lucent', logo: '/images/partners/lucent.png', alt: 'Lucent' },
+  { name: 'Artivatic', logo: '/images/partners/artivatic.svg', alt: 'Artivatic' },
+];
+
+const ROW_TWO_PARTNERS: PartnerItem[] = [
+  { name: 'AWS', logo: '/images/partners/aws.svg', alt: 'Amazon Web Services' },
+  { name: 'Google Cloud', logo: '/images/partners/google-cloud.svg', alt: 'Google Cloud' },
+  { name: 'Microsoft', logo: '/images/partners/microsoft.svg', alt: 'Microsoft' },
+  { name: 'Shopify', logo: '/images/partners/shopify.svg', alt: 'Shopify' },
+  { name: 'HubSpot', logo: '/images/partners/hubspot.svg', alt: 'HubSpot' },
+  { name: 'WordPress', logo: '/images/partners/wordpress.svg', alt: 'WordPress' },
+];
+
+function PartnerCard({ partner }: { partner: PartnerItem }) {
+  return (
+    <div className="group flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-white px-5 py-3 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:shadow-[0_12px_28px_-10px_rgba(15,23,42,0.12)] sm:h-24 sm:w-52 sm:px-6">
+      <div className="relative flex h-12 w-full items-center justify-center overflow-hidden sm:h-14">
+        <Image
+          src={partner.logo}
+          alt={partner.alt}
+          width={168}
+          height={56}
+          style={{ transform: `scale(${partner.scale ?? 1})` }}
+          className="max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+        />
+      </div>
+    </div>
+  );
+}
+
+function MarqueeRow({
+  items,
+  direction,
+  label,
+}: {
+  items: PartnerItem[];
+  direction: 'left' | 'right';
+  label: string;
+}) {
+  // Two repeats per half ensure seamless full-width coverage even on ultrawide monitors
+  const halfItems = [...items, ...items];
+  const animationClass = direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right';
+
+  return (
+    <div aria-label={label} className="relative overflow-hidden py-1.5">
+      <div className={`flex w-max items-center ${animationClass} hover:[animation-play-state:paused]`}>
+        <div className="flex shrink-0 items-center gap-4 pr-4 sm:gap-5 sm:pr-5">
+          {halfItems.map((partner, idx) => (
+            <PartnerCard key={`${label}-a-${partner.name}-${idx}`} partner={partner} />
+          ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-4 pr-4 sm:gap-5 sm:pr-5" aria-hidden="true">
+          {halfItems.map((partner, idx) => (
+            <PartnerCard key={`${label}-b-${partner.name}-${idx}`} partner={partner} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const PartnersSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionMotion(sectionRef);
-  const partners = [
-    { name: 'Tata Foundation', logo: '/images/partners/tata-foundation.svg', alt: 'Tata Foundation Partner' },
-{ name: 'Bharat CFD Solution', logo: '/images/partners/bharat-cfd.svg', alt: 'Bharat CFD Solution Partner', scale: 1.6 },
-{ name: 'Nivas by MB Furnishing', logo: '/images/partners/nivas-mb-furnishing.svg', alt: 'Nivas by MB Furnishing Partner', scale: 1.4 },
-    { name: 'Artivatic', logo: '/images/partners/artivatic.svg', alt: 'Artivatic Partner' },
-    { name: 'AWS', logo: '/images/partners/aws.svg', alt: 'AWS Partner' },
-    { name: 'Ches', logo: '/images/partners/ches.jpeg', alt: 'Ches Partner' },
-    { name: 'Kalam', logo: '/images/partners/kalam.png', alt: 'Kalam Partner' },
-    { name: 'Lucent', logo: '/images/partners/lucent.png', alt: 'Lucent Partner' },
-    { name: 'Shopify', logo: '/images/partners/shopify.svg', alt: 'Shopify Partner' },
-    { name: 'WordPress', logo: '/images/partners/wordpress.svg', alt: 'WordPress Partner' },
-    { name: 'HubSpot', logo: '/images/partners/hubspot.svg', alt: 'HubSpot Partner' },
-    { name: 'Google Cloud', logo: '/images/partners/google-cloud.svg', alt: 'Google Cloud Partner' },
-    { name: 'Microsoft', logo: '/images/partners/microsoft.svg', alt: 'Microsoft Partner' },
-  ];
-
-  // Duplicate for seamless infinite loop
-  const duplicated = [...partners, ...partners];
 
   return (
-    <section ref={sectionRef} data-gsap-section className="w-full py-16 bg-gray-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Our <span className="text-red-600">Partners</span>
-          </h2>
-          <div className="w-20 h-1 bg-red-600 mx-auto mb-6"></div>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            We&apos;re proud to partner with industry leaders to deliver exceptional solutions to our clients.
+    <section
+      ref={sectionRef}
+      data-gsap-section
+      className="relative w-full overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/70 py-20"
+    >
+      <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-red-500/[0.03] blur-3xl" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-5 text-center md:flex-row md:items-end md:justify-between md:text-left">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-600">
+              Trusted Ecosystem
+            </p>
+            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+              Partners &amp; <span className="text-red-600">Technology Stack</span>
+            </h2>
+          </div>
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base md:mx-0">
+            We collaborate with ambitious organizations and build on reliable cloud, commerce, and enterprise platforms.
           </p>
         </div>
       </div>
 
-      {/* Infinite scrolling carousel with faded edges */}
-      <div className="relative">
-        {/* Left fade gradient - narrowed so logos aren't clipped as much */}
+      {/* Dual bidirectional marquee container */}
+      <div className="relative mx-auto mt-12 max-w-[1600px]">
+        {/* Edge fade masks */}
         <div
-          className="absolute left-0 top-0 bottom-0 w-6 sm:w-10 md:w-24 z-10 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to right, rgb(249 250 251) 0%, transparent 100%)',
-          }}
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-12 bg-gradient-to-r from-white via-white/85 to-transparent sm:w-24 md:w-36"
+          aria-hidden="true"
         />
-        {/* Right fade gradient - narrowed so logos aren't clipped as much */}
         <div
-          className="absolute right-0 top-0 bottom-0 w-6 sm:w-10 md:w-24 z-10 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to left, rgb(249 250 251) 0%, transparent 100%)',
-          }}
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-12 bg-gradient-to-l from-white via-white/85 to-transparent sm:w-24 md:w-36"
+          aria-hidden="true"
         />
 
-        {/* Scrolling track */}
-        <div className="flex animate-scroll-infinite">
-          {duplicated.map((partner, index) => (
-            <div
-              key={`${partner.name}-${index}`}
-              className="flex-shrink-0 mx-4 sm:mx-6 md:mx-10 flex items-center justify-center group"
-              style={{ minWidth: '140px' }}
-            >
-              <div className="w-32 h-16 sm:w-36 sm:h-20 md:w-44 md:h-24 flex items-center justify-center p-3 sm:p-4 rounded-lg transition-all duration-300 group-hover:-translate-y-1">
-<Image
-  src={partner.logo}
-  alt={partner.alt}
-  width={160}
-  height={60}
-  style={{ transform: `scale(${partner.scale ?? 1})` }}
-  className="w-full h-full object-contain opacity-100 grayscale-0 transition-all duration-500"
-/>
-              </div>
-            </div>
-          ))}
+        <div className="space-y-4 sm:space-y-5">
+          <MarqueeRow
+            items={ROW_ONE_PARTNERS}
+            direction="left"
+            label="Client and industry partners"
+          />
+          <MarqueeRow
+            items={ROW_TWO_PARTNERS}
+            direction="right"
+            label="Technology and cloud ecosystem partners"
+          />
         </div>
       </div>
     </section>

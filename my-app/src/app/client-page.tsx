@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import ServicesSection from '@/components/ServicesSection';
+import HomeAgencySections from '@/components/HomeAgencySections';
 import { HomeMotion } from '@/components/HomeMotion';
 import { DeferredSection } from '@/components/DeferredSection';
 
@@ -22,11 +22,6 @@ const DeviceShowcase = dynamic(
 const TestimonialsSection = dynamic(
   () => import('@/components/TestimonialsSection'),
   { ssr: false, loading: () => <Skeleton className="w-full h-[400px]" /> }
-);
-
-const InteractiveDemo = dynamic(
-  () => import('@/components/InteractiveDemo'),
-  { loading: () => <Skeleton className="w-full h-[500px]" /> }
 );
 
 const StatisticsSection = dynamic(
@@ -61,60 +56,59 @@ export default function ClientPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
               <div data-gsap-hero>
-              <CyclingHeadline
-                constant="Igniting"
-                contexts={["Your Digital Presence.", "Your Brand Online.", "Your Business Growth."]}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold text-secondary leading-tight"
-                fontFamily="'Oswald', Poppins, sans-serif"
-              />
+                <CyclingHeadline
+                  constant="Igniting"
+                  contexts={["Your Digital Presence.", "Your Brand Online.", "Your Business Growth."]}
+                  className="text-5xl sm:text-6xl lg:text-7xl"
+                  fontFamily="'Oswald', Poppins, sans-serif"
+                />
               </div>
-              <p data-gsap-hero className="mt-6 text-lg md:text-xl text-gray-700 max-w-2xl mx-auto lg:mx-0 font-poppins font-medium leading-relaxed tracking-tight">
-                Transform your digital presence with results that truly matter. From beautifully crafted websites to intelligent, AI-driven solutions, we bring your ideas to life with care, precision, and purpose one detail at a time.
+              <p data-gsap-hero className="mt-5 text-base md:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 font-poppins font-normal leading-relaxed">
+                Websites That Build Trust. Digital Experiences That Drive Growth. IgniteX designs, develops and delivers high-performing websites, landing pages, e-commerce stores and custom web solutions for businesses, institutions and brands worldwide.
               </p>
-              <div data-gsap-hero className="mt-6 flex w-full max-w-3xl flex-col gap-4 sm:flex-row sm:flex-wrap xl:flex-nowrap xl:w-max xl:max-w-none items-stretch justify-center lg:justify-start mx-auto lg:mx-0">
+              <div data-gsap-hero className="mt-7 flex w-full max-w-3xl flex-col gap-3.5 sm:flex-row sm:flex-wrap xl:flex-nowrap xl:w-max xl:max-w-none items-stretch justify-center lg:justify-start mx-auto lg:mx-0">
                 <Button
                   asChild
                   size="lg"
-                  className="h-14 w-full sm:w-[228px] justify-between gap-4 rounded-xl bg-red-600 px-5 text-sm font-bold text-white whitespace-nowrap shadow-[0_16px_32px_rgba(220,38,38,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-[0_20px_38px_rgba(220,38,38,0.34)]"
+                  className="h-13 w-full sm:w-[235px] justify-between gap-3 rounded-xl bg-red-600 px-5 text-sm font-bold text-white whitespace-nowrap shadow-[0_14px_28px_rgba(220,38,38,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700"
                 >
-                  <Link data-gsap-magnetic href="/contact">
-                    <span className="flex items-center gap-2.5">
-                      <Calendar className="h-5 w-5 shrink-0" />
-                      Connect with us
+                  <Link data-gsap-magnetic href="/contact?type=web_dev">
+                    <span className="flex items-center gap-2">
+                      Start a Website Project
                     </span>
-                    <ArrowRight className="h-5 w-5 shrink-0" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
                   size="lg"
-                  className="h-14 w-full sm:w-[270px] justify-between gap-4 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-900 whitespace-nowrap shadow-[0_14px_30px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gray-400 hover:bg-white hover:shadow-[0_18px_36px_rgba(15,23,42,0.12)]"
+                  className="h-13 w-full sm:w-[250px] justify-between gap-3 rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-900 whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-400"
                 >
                   <Link data-gsap-magnetic href="/contact?tab=meeting">
-                    <span className="flex items-center gap-2.5">
-                      <Calendar className="h-5 w-5 shrink-0 text-gray-700" />
-                      Book a Free Consultation
+                    <span className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 shrink-0 text-slate-700" />
+                      Book Free Consultation
                     </span>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-gray-700" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-700" />
                   </Link>
                 </Button>
                 <Button
                   asChild
                   size="lg"
-                  className="h-14 w-full sm:w-[258px] justify-between gap-4 rounded-xl bg-[#25D366] px-5 text-sm font-bold text-white whitespace-nowrap shadow-[0_16px_32px_rgba(37,211,102,0.26)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1da851] hover:shadow-[0_20px_38px_rgba(37,211,102,0.32)]"
+                  className="h-13 w-full sm:w-[225px] justify-between gap-3 rounded-xl bg-[#25D366] px-5 text-sm font-bold text-white whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1da851]"
                 >
                   <a
                     data-gsap-magnetic
-                    href="https://wa.me/918935860306?text=Hi%20IgniteX%20Solutions!%20I'd%20love%20to%20connect%20and%20know%20more%20about%20your%20services."
+                    href="https://wa.me/918935860306?text=Hi%20IgniteX%20Solutions!%20We%20are%20interested%20in%20a%20website%20development%20project."
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="flex items-center gap-2.5">
-                      <FaWhatsapp className="h-5 w-5 shrink-0" />
-                      Connect on WhatsApp
+                    <span className="flex items-center gap-2">
+                      <FaWhatsapp className="h-4 w-4 shrink-0" />
+                      WhatsApp Us
                     </span>
-                    <ArrowRight className="h-5 w-5 shrink-0" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </a>
                 </Button>
               </div>
@@ -127,28 +121,27 @@ export default function ClientPage() {
       <section data-gsap-home-signal className="relative border-y border-gray-200/80 bg-white px-4 py-5 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-gray-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="px-5 py-3 text-center sm:text-left">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">Built around outcomes</p>
-            <p className="mt-1 text-sm text-gray-500">Strategy, design, and engineering in one team.</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">Website Specialists</p>
+            <p className="mt-1 text-sm text-gray-500">Custom business sites, stores, landing pages & portals.</p>
           </div>
           <div className="px-5 py-3 text-center sm:text-left">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">Made to scale</p>
-            <p className="mt-1 text-sm text-gray-500">A clear foundation for your next stage of growth.</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">SEO & Speed First</p>
+            <p className="mt-1 text-sm text-gray-500">Technical SEO, Schema markup & Core Web Vitals built in.</p>
           </div>
           <div className="px-5 py-3 text-center sm:text-left">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">Clear collaboration</p>
-            <p className="mt-1 text-sm text-gray-500">A thoughtful process, from first brief to launch.</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">Global Delivery</p>
+            <p className="mt-1 text-sm text-gray-500">Built in India for organizations across local & global markets.</p>
           </div>
         </div>
       </section>
 
-      <ServicesSection />
       <DeferredSection minHeight={720} fallback={<Skeleton className="w-full h-[720px]" />}>
         <WorkSection />
       </DeferredSection>
+      <HomeAgencySections />
       <DeferredSection minHeight={400} fallback={<Skeleton className="w-full h-[400px]" />}>
         <TestimonialsSection />
       </DeferredSection>
-      {/* <InteractiveDemo /> */}
       <DeferredSection minHeight={300} fallback={<Skeleton className="w-full h-[300px]" />}>
         <StatisticsSection />
       </DeferredSection>

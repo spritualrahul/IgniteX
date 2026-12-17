@@ -3,8 +3,16 @@
 import { useState, useRef, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, CalendarDays, ChevronLeft, ChevronRight, Search, X, BookOpen } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ArrowRight,
+  Clock,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  X,
+  BookOpen,
+} from 'lucide-react';
 
 interface BlogPost {
   slug: string;
@@ -14,6 +22,7 @@ interface BlogPost {
   tags: string[];
   author: string;
   coverImage?: string;
+  coverAlt?: string;
   readingTime: {
     text: string;
     minutes: number;
@@ -30,33 +39,28 @@ export function BlogListClient({ posts }: BlogListClientProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
-  const postsPerPage = 6;
+  const postsPerPage = 9;
   const gridRef = useRef<HTMLDivElement>(null);
 
-  // Extract all unique tags dynamically and sort them by frequency or alphabetically
   const tags = useMemo(() => {
     const allTags = posts.flatMap((post) => post.tags);
-    // Count occurrences of each tag
-    const tagCounts: { [key: string]: number } = {};
+    const tagCounts: Record<string, number> = {};
+    const casingMap: Record<string, string> = {};
+
     allTags.forEach((tag) => {
       const normalized = tag.toLowerCase().trim();
       tagCounts[normalized] = (tagCounts[normalized] || 0) + 1;
-    });
-
-    // Map to original casing (pick the most common casing or first casing found)
-    const casingMap: { [key: string]: string } = {};
-    posts.flatMap((post) => post.tags).forEach((tag) => {
-      casingMap[tag.toLowerCase().trim()] = tag;
+      if (!casingMap[normalized]) casingMap[normalized] = tag;
     });
 
     const sortedTags = Object.keys(tagCounts)
       .sort((a, b) => tagCounts[b] - tagCounts[a] || a.localeCompare(b))
+      .slice(0, 12)
       .map((tagKey) => casingMap[tagKey]);
 
     return ['All', ...sortedTags];
   }, [posts]);
 
-  // Format tags for display in category pill buttons
   const formatTagName = (tag: string) => {
     if (tag === 'All') return 'All Articles';
     if (tag.toLowerCase() === 'seo') return 'SEO';
@@ -67,18 +71,18 @@ export function BlogListClient({ posts }: BlogListClientProps) {
       .join(' ');
   };
 
-  // Reset page when filtering/searching
   useEffect(() => {
     setCurrentPage(1);
   }, [searchQuery, selectedTag]);
 
-  // Filter posts based on search and selected tag
   const filteredPosts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return posts.filter((post) => {
       const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        !q ||
+        post.title.toLowerCase().includes(q) ||
+        post.description.toLowerCase().includes(q) ||
+        post.tags.some((tag) => tag.toLowerCase().includes(q));
 
       const matchesTag =
         selectedTag === 'All' ||
@@ -88,40 +92,31 @@ export function BlogListClient({ posts }: BlogListClientProps) {
     });
   }, [posts, searchQuery, selectedTag]);
 
-  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+  const showFeatured = currentPage === 1 && selectedTag === 'All' && !searchQuery.trim() && filteredPosts.length > 0;
+  const featuredPost = showFeatured ? filteredPosts[0] : null;
+  const listSource = showFeatured ? filteredPosts.slice(1) : filteredPosts;
 
+  const totalPages = Math.max(1, Math.ceil(listSource.length / postsPerPage));
   const indexOfLastPost = currentPage * postsPerPage;
   const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  const currentPosts = filteredPosts.slice(indexOfFirstPost, indexOfLastPost);
+  const currentPosts = listSource.slice(indexOfFirstPost, indexOfLastPost);
 
   const handlePageChange = (pageNumber: number) => {
     setCurrentPage(pageNumber);
     if (gridRef.current) {
-      const offset = 120; // offset for the fixed navbar
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = gridRef.current.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
+      const top = gridRef.current.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top, behavior: 'smooth' });
     }
   };
 
   const getPageNumbers = () => {
     const pageNumbers = [];
     const maxVisiblePages = 5;
-
     if (totalPages <= maxVisiblePages) {
-      for (let i = 1; i <= totalPages; i++) {
-        pageNumbers.push(i);
-      }
+      for (let i = 1; i <= totalPages; i++) pageNumbers.push(i);
     } else {
       let startPage = Math.max(1, currentPage - 2);
       let endPage = Math.min(totalPages, currentPage + 2);
-
       if (currentPage <= 3) {
         startPage = 1;
         endPage = maxVisiblePages;
@@ -129,264 +124,250 @@ export function BlogListClient({ posts }: BlogListClientProps) {
         startPage = totalPages - maxVisiblePages + 1;
         endPage = totalPages;
       }
-
-      for (let i = startPage; i <= endPage; i++) {
-        pageNumbers.push(i);
-      }
+      for (let i = startPage; i <= endPage; i++) pageNumbers.push(i);
     }
-
     return pageNumbers;
   };
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 100, damping: 15 } },
-    exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2 } },
-  };
-
   return (
-    <div ref={gridRef} className="max-w-5xl mx-auto scroll-mt-32">
-      {/* Search & Tags Section */}
-      <div className="mb-12 space-y-6">
-        {/* Search Bar */}
-        <div className="max-w-xl mx-auto relative group">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <Search className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
-          </div>
+    <div ref={gridRef} className="scroll-mt-32 space-y-10">
+      {/* Search + Category Controls */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+        <div className="relative flex-1 max-w-md">
+          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
-            placeholder="Search articles by title, tags, or description..."
+            placeholder="Search guides, e-commerce, SEO, schools..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-11 py-3.5 bg-white border border-gray-200 text-gray-900 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-base placeholder-gray-400"
+            className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 text-slate-900 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500 placeholder-slate-400"
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
               aria-label="Clear search"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        {/* Dynamic Category Filter Tags */}
-        <div className="w-full overflow-x-auto no-scrollbar pb-2">
-          <div className="flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-2 px-1">
-            {tags.map((tag) => {
-              const isSelected = selectedTag.toLowerCase().trim() === tag.toLowerCase().trim();
-              return (
-                <button
-                  key={tag}
-                  onClick={() => setSelectedTag(tag)}
-                  className={`px-4 py-2 text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                    isSelected
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-100 scale-105'
-                      : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
-                  }`}
-                >
-                  {formatTagName(tag)}
-                </button>
-              );
-            })}
-          </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tags.map((tag) => {
+            const isSelected = selectedTag.toLowerCase().trim() === tag.toLowerCase().trim();
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setSelectedTag(tag)}
+                className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-red-600 text-white'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-red-300 hover:text-red-600'
+                }`}
+              >
+                {formatTagName(tag)}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Blog Grid with Framer Motion Layout animations */}
-      <motion.div
-        layout="position"
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-        className="grid gap-8 md:grid-cols-2 min-h-[300px]"
-      >
-        <AnimatePresence mode="popLayout">
+      {/* Featured Lead Article */}
+      {featuredPost && (
+        <article className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow grid grid-cols-1 lg:grid-cols-12">
+          {featuredPost.coverImage && (
+            <Link
+              href={`/blog/${featuredPost.slug}`}
+              className="lg:col-span-6 relative min-h-[260px] lg:min-h-[360px] bg-slate-100 overflow-hidden block"
+            >
+              <Image
+                src={featuredPost.coverImage}
+                alt={featuredPost.coverAlt || featuredPost.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                priority
+              />
+            </Link>
+          )}
+          <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-white via-white to-red-50/40 text-slate-950">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-bold uppercase tracking-wider text-red-600">Featured Guide</span>
+                {featuredPost.tags[0] && (
+                  <>
+                    <span className="text-slate-300">·</span>
+                    <span className="text-slate-600 font-medium">{formatTagName(featuredPost.tags[0])}</span>
+                  </>
+                )}
+              </div>
+              <Link href={`/blog/${featuredPost.slug}`} className="block mt-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 group-hover:text-red-600 transition-colors leading-snug">
+                  {featuredPost.title}
+                </h2>
+              </Link>
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed line-clamp-3">
+                {featuredPost.description}
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+              <div className="flex items-center gap-4">
+                <span className="flex items-center gap-1.5">
+                  <CalendarDays className="w-3.5 h-3.5" />
+                  {new Date(featuredPost.date).toLocaleDateString('en-IN', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  {featuredPost.readingTime.text}
+                </span>
+              </div>
+              <Link
+                href={`/blog/${featuredPost.slug}`}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:text-red-700 transition-colors"
+              >
+                Read Article <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {/* Article Cards Grid */}
+      {currentPosts.length > 0 ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {currentPosts.map((post) => (
-            <motion.article
-              layout
+            <article
               key={post.slug}
-              variants={itemVariants}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-              className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col group relative"
-              whileHover={{ y: -6 }}
+              className="group rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-300 hover:shadow-md transition-all duration-200 flex flex-col"
             >
               {post.coverImage && (
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="block relative h-64 overflow-hidden bg-gray-50"
+                  className="block relative h-52 overflow-hidden bg-slate-100"
                 >
                   <Image
                     src={post.coverImage}
-                    alt={post.title}
+                    alt={post.coverAlt || post.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transform group-hover:scale-105 transition-transform duration-500"
-                    priority={false}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </Link>
               )}
 
-              <div className="p-8 flex-1 flex flex-col">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {post.tags.map((tag) => (
-                    <span
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {post.tags.slice(0, 2).map((tag) => (
+                    <button
+                      type="button"
                       key={tag}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setSelectedTag(tag);
-                      }}
-                      className="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full hover:bg-blue-100 cursor-pointer transition-colors"
+                      onClick={() => setSelectedTag(tag)}
+                      className="px-2.5 py-0.5 bg-red-50 text-red-700 text-[11px] font-semibold rounded-md hover:bg-red-100 transition-colors"
                     >
                       {formatTagName(tag)}
-                    </span>
+                    </button>
                   ))}
                 </div>
 
-                <Link href={`/blog/${post.slug}`} className="inline-block mt-1">
-                  <h2 className="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                <Link href={`/blog/${post.slug}`} className="block">
+                  <h2 className="text-lg font-bold text-slate-950 group-hover:text-red-600 transition-colors line-clamp-2 leading-snug">
                     {post.title}
                   </h2>
                 </Link>
 
-                <p className="text-gray-600 mt-3 mb-6 flex-1 line-clamp-3 leading-relaxed text-sm md:text-base">
+                <p className="mt-2.5 text-sm text-slate-600 line-clamp-3 leading-relaxed flex-1">
                   {post.description}
                 </p>
 
-                <div className="flex items-center justify-between mt-auto pt-6 border-t border-gray-100 text-xs md:text-sm text-gray-500">
-                  <div className="flex items-center gap-4">
-                    <span className="flex items-center gap-1.5">
-                      <CalendarDays className="w-4 h-4 text-gray-400" />
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center gap-3">
+                    <span>
                       {new Date(post.date).toLocaleDateString('en-IN', {
-                        month: 'long',
+                        month: 'short',
                         day: 'numeric',
                         year: 'numeric',
                       })}
                     </span>
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-gray-400" />
-                      {post.readingTime.text}
-                    </span>
+                    <span>·</span>
+                    <span>{post.readingTime.text}</span>
                   </div>
-                  <span className="text-blue-600 font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform duration-200 text-xs">
-                    Read Article <BookOpen className="w-3.5 h-3.5" />
-                  </span>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="inline-flex items-center gap-1 font-semibold text-slate-900 group-hover:text-red-600 transition-colors"
+                  >
+                    Read <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
-        </AnimatePresence>
-
-        {filteredPosts.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="col-span-2 text-center py-20 bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center p-6"
-          >
-            <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4 text-gray-400">
-              <Search className="w-8 h-8" />
-            </div>
-            <h3 className="text-lg font-bold text-gray-900 mb-1">No articles found</h3>
-            <p className="text-gray-500 max-w-sm">
-              We couldn&apos;t find any articles matching &ldquo;{searchQuery}&rdquo;. Try checking the spelling or exploring other tags.
-            </p>
-            {(searchQuery || selectedTag !== 'All') && (
-              <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedTag('All');
-                }}
-                className="mt-5 px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
-              >
-                Clear filters
-              </button>
-            )}
-          </motion.div>
-        )}
-      </motion.div>
-
-      {/* Pagination Controls */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-12 pt-6 border-t border-gray-100">
-          {/* Previous Page Button */}
+        </div>
+      ) : (
+        <div className="text-center py-16 bg-slate-50 rounded-2xl border border-slate-200 max-w-xl mx-auto px-6">
+          <div className="w-12 h-12 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-3">
+            <BookOpen className="w-6 h-6" />
+          </div>
+          <h3 className="text-lg font-bold text-slate-900 mb-1">No matching articles found</h3>
+          <p className="text-sm text-slate-500 mb-5">
+            Try clearing your search or selecting a different topic.
+          </p>
           <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedTag('All');
+            }}
+            className="px-5 py-2.5 bg-red-600 text-white text-xs font-semibold rounded-xl hover:bg-red-700 transition-colors"
+          >
+            Reset Filters
+          </button>
+        </div>
+      )}
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="pt-8 border-t border-slate-200 flex items-center justify-center gap-2">
+          <button
+            type="button"
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="p-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:border-gray-200 transition-all"
+            className="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
             aria-label="Previous page"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
 
-          {/* Page Numbers */}
-          <div className="flex items-center gap-1.5">
-            {currentPage > 3 && totalPages > 5 && (
-              <>
-                <button
-                  onClick={() => handlePageChange(1)}
-                  className="px-4 py-2.5 text-sm font-medium rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-all"
-                >
-                  1
-                </button>
-                {currentPage > 4 && (
-                  <span className="px-2 text-gray-400 select-none">...</span>
-                )}
-              </>
-            )}
+          {getPageNumbers().map((pageNumber) => (
+            <button
+              type="button"
+              key={pageNumber}
+              onClick={() => handlePageChange(pageNumber)}
+              className={`w-9 h-9 rounded-lg text-xs font-semibold transition-colors ${
+                currentPage === pageNumber
+                  ? 'bg-red-600 text-white'
+                  : 'bg-white border border-slate-200 text-slate-700 hover:border-red-300 hover:text-red-600'
+              }`}
+            >
+              {pageNumber}
+            </button>
+          ))}
 
-            {getPageNumbers().map((pageNum) => (
-              <button
-                key={pageNum}
-                onClick={() => handlePageChange(pageNum)}
-                className={`px-4 py-2.5 text-sm font-semibold rounded-lg transition-all ${
-                  currentPage === pageNum
-                    ? 'bg-blue-600 text-white border border-blue-600 shadow-sm shadow-blue-100'
-                    : 'border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
-                }`}
-              >
-                {pageNum}
-              </button>
-            ))}
-
-            {currentPage < totalPages - 2 && totalPages > 5 && (
-              <>
-                {currentPage < totalPages - 3 && (
-                  <span className="px-2 text-gray-400 select-none">...</span>
-                )}
-                <button
-                  onClick={() => handlePageChange(totalPages)}
-                  className="px-4 py-2.5 text-sm font-medium rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-all"
-                >
-                  {totalPages}
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Next Page Button */}
           <button
+            type="button"
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="p-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:border-gray-200 transition-all"
+            className="p-2 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
             aria-label="Next page"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       )}

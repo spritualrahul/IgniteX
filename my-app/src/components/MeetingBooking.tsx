@@ -37,6 +37,7 @@ interface BookingResult {
 
 const SERVICES = [
   'Web Development',
+  'Salesforce & CRM Solutions',
   'Digital Marketing',
   'SEO Services',
   'UI/UX Design',
@@ -256,7 +257,7 @@ const MeetingBooking: React.FC = () => {
           onClick={() => handleDateSelect(day)}
           disabled={disabled}
           className={`
-            h-10 sm:h-12 rounded-lg text-sm font-medium transition-all duration-200
+            h-9 sm:h-10 rounded-lg text-sm font-medium transition-all duration-200
             ${disabled
               ? 'text-gray-300 cursor-not-allowed'
               : 'cursor-pointer hover:bg-red-50 hover:text-red-600 active:scale-95 text-gray-700'
@@ -348,12 +349,12 @@ const MeetingBooking: React.FC = () => {
     );
     const evening = availableSlots.filter((s) => parseInt(s) >= 17);
 
-    const renderGroup = (label: string, slots: string[], emoji: string) => {
+    const renderGroup = (label: string, slots: string[]) => {
       if (slots.length === 0) return null;
       return (
-        <div className="mb-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-            {emoji} {label}
+        <div className="mb-3.5">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+            {label}
           </p>
           <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
             {slots.map((slot) => (
@@ -382,9 +383,9 @@ const MeetingBooking: React.FC = () => {
 
     return (
       <div>
-        {renderGroup('Morning', morning, '🌅')}
-        {renderGroup('Afternoon', afternoon, '☀️')}
-        {renderGroup('Evening', evening, '🌆')}
+        {renderGroup('Morning', morning)}
+        {renderGroup('Afternoon', afternoon)}
+        {renderGroup('Evening', evening)}
       </div>
     );
   };
@@ -393,13 +394,13 @@ const MeetingBooking: React.FC = () => {
   const stepContent = [
     // Step 0: Calendar
     <div key="step-0">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-          <Calendar className="w-5 h-5 text-red-600" />
+      <div className="flex items-center gap-3 mb-4">
+        <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center">
+          <Calendar className="w-4 h-4 text-red-600" />
         </div>
         <div>
-          <h3 className="text-lg font-bold text-gray-900">Pick a Date</h3>
-          <p className="text-sm text-gray-500">Choose your preferred consultation date</p>
+          <h3 className="text-base font-bold text-gray-900">Pick a Date</h3>
+          <p className="text-xs text-gray-500">Choose your preferred consultation date</p>
         </div>
       </div>
       {renderCalendar()}

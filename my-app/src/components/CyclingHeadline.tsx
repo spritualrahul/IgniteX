@@ -9,98 +9,90 @@ interface CyclingHeadlineProps {
   fontFamily?: string;
 }
 
-export const CyclingHeadline: React.FC<CyclingHeadlineProps> = ({ constant, contexts, className = "", fontFamily }) => {
+export const CyclingHeadline: React.FC<CyclingHeadlineProps> = ({
+  constant,
+  contexts,
+  className = "",
+  fontFamily,
+}) => {
   const [current, setCurrent] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [direction, setDirection] = useState<'in' | 'out'>('in');
+  const [visibleCount, setVisibleCount] = useState(contexts[0]?.length ?? 0);
+  const [direction, setDirection] = useState<"in" | "out">("out");
 
   useEffect(() => {
     let timeout: NodeJS.Timeout;
-    
-    if (direction === 'in') {
+
+    if (direction === "in") {
       if (visibleCount < contexts[current].length) {
-        timeout = setTimeout(() => setVisibleCount(visibleCount + 1), 100); // typing speed
+        timeout = setTimeout(() => setVisibleCount(visibleCount + 1), 85);
       } else {
-        timeout = setTimeout(() => setDirection('out'), 1000); // pause before deleting
+        timeout = setTimeout(() => setDirection("out"), 1400);
       }
     } else {
       if (visibleCount > 0) {
-        timeout = setTimeout(() => setVisibleCount(visibleCount - 1), 70); // deleting speed
+        timeout = setTimeout(() => setVisibleCount(visibleCount - 1), 55);
       } else {
         timeout = setTimeout(() => {
           setCurrent((prev) => (prev + 1) % contexts.length);
-          setDirection('in');
-        }, 500);
+          setDirection("in");
+        }, 350);
       }
     }
-    
+
     return () => clearTimeout(timeout);
   }, [visibleCount, direction, current, contexts]);
 
-  useEffect(() => {
-    if (direction === 'in') setVisibleCount(0);
-    else setVisibleCount(contexts[current].length);
-  }, [current, direction, contexts]);
+  const visibleText = [...contexts[current]].slice(0, visibleCount).join("");
 
-  // Get the current visible text
-  const visibleText = [...contexts[current]].slice(0, visibleCount).join('');
-
-  // Pre-calculate the longest context string to reserve space and avoid CLS
   const longestContext = useMemo(() => {
-    return contexts.reduce((a, b) => a.length > b.length ? a : b, '');
+    return contexts.reduce((a, b) => (a.length > b.length ? a : b), "");
   }, [contexts]);
 
   return (
-    <div className="flex flex-col">
-      <span 
-        className={`bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent text-7xl md:text-8xl lg:text-9xl font-montserrat font-extrabold leading-[1.1] tracking-tight ${className}`}
+    <h1 className="flex flex-col items-center lg:items-start">
+      <span
+        className={`bg-gradient-to-r from-gray-950 to-gray-700 bg-clip-text text-transparent font-extrabold leading-[1.08] tracking-tight ${className}`}
         style={{
           ...(fontFamily ? { fontFamily } : {}),
-          textShadow: 'none',
-          WebkitTextFillColor: 'transparent',
-          backgroundSize: '200% auto',
-          animation: 'gradient 3s ease infinite',
-          display: 'inline-block',
-          lineHeight: '1.1',
-          margin: '1.5rem 0 2rem 0',
-          padding: '0.75rem 0',
-          letterSpacing: '-0.025em'
+          WebkitTextFillColor: "transparent",
+          padding: "0.25rem 0",
         }}
       >
         {constant}
       </span>
-      {/* Fixed-height container prevents CLS from typing animation */}
-      <div className="h-20 md:h-24 flex items-center mt-2 relative">
-        {/* Invisible spacer to reserve width for the longest text */}
-        <span 
+
+      <span className="h-14 sm:h-16 md:h-20 flex items-center mt-2 relative justify-center lg:justify-start">
+        <span
           aria-hidden="true"
-          className="text-red-600 text-4xl md:text-5xl font-poppins font-semibold invisible whitespace-nowrap"
+          className="text-red-600 text-3xl sm:text-4xl md:text-5xl font-semibold invisible whitespace-nowrap"
           style={{
             ...(fontFamily ? { fontFamily } : {}),
-            lineHeight: '1.2',
-            letterSpacing: '-0.01em'
+            lineHeight: "1.2",
+            letterSpacing: "-0.01em",
           }}
         >
           {longestContext}
         </span>
-        {/* Actual visible typing text, positioned absolutely to avoid layout shifts */}
-        <span 
-          className={`absolute left-0 top-0 h-full flex items-center text-red-600 text-4xl md:text-5xl font-poppins font-semibold whitespace-nowrap ${visibleCount > 0 ? 'visible' : 'invisible'}`}
+        <span
+          className={`absolute inset-y-0 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 flex items-center text-red-600 text-3xl sm:text-4xl md:text-5xl font-semibold whitespace-nowrap ${
+            visibleCount > 0 ? "visible" : "invisible"
+          }`}
           style={{
             ...(fontFamily ? { fontFamily } : {}),
-            lineHeight: '1.2',
-            letterSpacing: '-0.01em'
+            lineHeight: "1.2",
+            letterSpacing: "-0.01em",
           }}
         >
           {visibleText}
-          <span 
-            className="inline-block h-10 w-1.5 bg-red-600 ml-3 align-middle"
+          <span
+            aria-hidden="true"
+            className="inline-block h-8 sm:h-9 md:h-11 w-1 bg-red-600 ml-2.5 align-middle"
             style={{
-              animation: 'blink 0.7s steps(1) infinite',
+              animation: "blink 0.7s steps(1) infinite",
             }}
           />
         </span>
-      </div>
-    </div>
+      </span>
+    </h1>
   );
 };

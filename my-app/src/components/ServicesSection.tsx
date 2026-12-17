@@ -1,10 +1,22 @@
-"use client";
+'use client';
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
-import Link from "next/link";
-import { X, ArrowRight, Globe, BarChart3, Bot, Smartphone, Search, Share2 } from "lucide-react";
-import { useSectionMotion } from './useSectionMotion';
+import { useState } from 'react';
+import Link from 'next/link';
+import {
+  X,
+  ArrowRight,
+  ArrowUpRight,
+  Globe,
+  BarChart3,
+  Bot,
+  Smartphone,
+  Search,
+  Share2,
+  ShoppingBag,
+  LayoutTemplate,
+  CheckCircle2,
+  Workflow,
+} from 'lucide-react';
 
 interface Service {
   title: string;
@@ -14,318 +26,345 @@ interface Service {
   slug: string;
   href?: string;
   features: string[];
-  color: string;
+  category: 'Primary' | 'Supporting';
 }
 
 const services: Service[] = [
   {
-    title: "Web Development",
+    title: 'Web Development',
     description:
-      "Tailored websites and web applications built using modern technologies to deliver strong performance and a smooth user experience.",
+      'Custom business, corporate, and industry websites engineered with modern Next.js architecture for speed, clarity, and search visibility.',
     longDescription:
-      "At IgniteX, we design and develop websites and web applications that are visually appealing, reliable, and built to perform. Using technologies like Next.js, React, and Tailwind CSS, our team creates fast, responsive, and SEO-friendly solutions that support real business growth.",
-    icon: <Globe className="w-6 h-6" />,
-    slug: "web-development",
-    href: "/services/web-development",
-    color: "#dc2626",
+      'At IgniteX, website engineering is our primary craft. Using Next.js, React, TypeScript, and Tailwind CSS, we design and deliver fast, responsive, SEO-ready websites tailored to each organization.',
+    icon: <Globe className="w-5 h-5" />,
+    slug: 'website-development',
+    href: '/website-development',
+    category: 'Primary',
     features: [
-      "Custom Website Development",
-      "E-commerce Solutions",
-      "Responsive Design",
-      "Performance Optimization",
-      "SEO Implementation",
-      "Ongoing Support",
+      'Custom UI/UX & Brand System',
+      'Mobile-First Responsive Layouts',
+      'Technical SEO & Schema Markup',
+      'CRM-Connected Enquiry Forms',
+      'Security Headers & HTTPS',
+      'Post-Launch Support Options',
     ],
   },
   {
-    title: "Digital Marketing",
+    title: 'E-commerce Storefronts',
     description:
-      "Insight-driven marketing strategies designed to strengthen your online presence and attract the right audience.",
+      'Online stores for clothing, retail, and D2C brands featuring clean product filtering, cart/checkout UX, payments, and order tracking.',
     longDescription:
-      "Our digital marketing services focus on helping businesses grow online by increasing visibility, generating quality leads, and turning them into long-term customers through well-planned, multi-channel campaigns.",
-    icon: <BarChart3 className="w-6 h-6" />,
-    slug: "digital-marketing",
-    href: "/services/digital-marketing",
-    color: "#ea580c",
+      'Whether built on headless Next.js + Shopify or bespoke Stripe/Razorpay stacks, our storefronts eliminate checkout friction and organize inventory clearly.',
+    icon: <ShoppingBag className="w-5 h-5" />,
+    slug: 'ecommerce-website-development',
+    href: '/ecommerce-website-development',
+    category: 'Primary',
     features: [
-      "SEO & Content Strategy",
-      "PPC & Social Media Ads",
-      "Email Marketing",
-      "Conversion Optimization",
-      "Analytics & Reporting",
-      "Marketing Automation",
+      'Product Catalogues & Filters',
+      'Variant & Size Selection UX',
+      'Cart & Mobile Checkout',
+      'Payment Gateway Integration',
+      'Coupons & Shipping Zones',
+      'Order Tracking & Store Admin',
     ],
   },
   {
-    title: "AI & SaaS Solutions",
+    title: 'Landing Page Development',
     description:
-      "Custom-built AI solutions and scalable SaaS platforms designed to streamline and enhance your operations.",
+      'Focused campaign and launch pages structured around one clear conversion goal—turning ad clicks and referrals into qualified enquiries.',
     longDescription:
-      "We develop smart, scalable SaaS products powered by AI and machine learning. From custom LLM-based applications to automation and data analytics platforms, our solutions are built to improve efficiency and support long-term growth.",
-    icon: <Bot className="w-6 h-6" />,
-    slug: "ai-saas",
-    color: "#7c3aed",
+      'Dedicated landing pages avoid navigation clutter, pair clear value propositions with verified proof, and track full UTM attribution directly into your CRM.',
+    icon: <LayoutTemplate className="w-5 h-5" />,
+    slug: 'landing-page-development',
+    href: '/landing-page-development',
+    category: 'Primary',
     features: [
-      "Custom AI/ML Solutions",
-      "SaaS Product Development",
-      "LLM Integration",
-      "Process Automation",
-      "Data Analytics & BI",
-      "Cloud Infrastructure",
+      'Message-Matched Hero Copy',
+      'Friction-Free Enquiry Forms',
+      'Speed Optimization for Ads',
+      'UTM & GA4 Conversion Tracking',
+      'Consultation & WhatsApp Flows',
+      'A/B Testing Readiness',
     ],
   },
   {
-    title: "Mobile Apps",
+    title: 'Web Applications & AI Systems',
     description:
-      "High-quality mobile applications built for both iOS and Android platforms.",
+      'Full-stack portals, internal dashboards, booking platforms, and AI-assisted business tools engineered with PostgreSQL and role-based security.',
     longDescription:
-      "We create reliable, high-performance mobile apps using React Native and Flutter, delivering smooth, native-like experiences across iOS and Android with a single, efficient codebase.",
-    icon: <Smartphone className="w-6 h-6" />,
-    slug: "mobile-apps",
-    color: "#059669",
+      'We architect bespoke web applications—client portals, school management systems like EduTrack, CRM workflows, and server-side Gemini/AI integrations.',
+    icon: <Bot className="w-5 h-5" />,
+    slug: 'web-application-development',
+    href: '/web-application-development',
+    category: 'Primary',
     features: [
-      "Cross-Platform Development",
-      "Native Performance",
-      "Offline Support",
-      "Push Notifications",
-      "App Store Submission",
-      "Ongoing Updates",
+      'Role-Based Auth & Permissions',
+      'PostgreSQL Relational Schemas',
+      'Workflow & Notification Engines',
+      'AI Assistant & Qualification APIs',
+      'CSV/PDF Reporting Dashboards',
+      'API & Webhook Integrations',
     ],
   },
   {
-    title: "SEO Services",
+    title: 'Salesforce & CRM Solutions',
     description:
-      "Search engine optimization services designed to improve visibility and search rankings.",
+      'Custom Salesforce Sales & Service Cloud implementation, Lightning Web Components, Apex automation, and website-to-CRM API integrations.',
     longDescription:
-      "Our SEO services focus on growing organic traffic and improving search performance through proven, sustainable strategies tailored to your business goals.",
-    icon: <Search className="w-6 h-6" />,
-    slug: "seo-services",
-    href: "/services/seo-services",
-    color: "#d97706",
+      'We help growing B2B teams configure Salesforce cleanly, build custom LWC interfaces and Apex workflows, and connect public website lead forms directly into Salesforce pipelines without manual data entry.',
+    icon: <Workflow className="w-5 h-5" />,
+    slug: 'salesforce-development',
+    href: '/salesforce-development',
+    category: 'Primary',
     features: [
-      "Keyword Research",
-      "On-Page Optimization",
-      "Technical SEO",
-      "Content Strategy",
-      "Link Building",
-      "Performance Reporting",
+      'Sales & Service Cloud Setup',
+      'Lightning Web Components (LWC)',
+      'Apex Triggers & Flow Builder',
+      'Website-to-Salesforce Lead Sync',
+      'REST API & Webhook Integrations',
+      'Data Hygiene & Role Permissions',
     ],
   },
   {
-    title: "Social Media Management",
+    title: 'SEO Services',
     description:
-      "Thoughtful social media strategies that strengthen and grow your brand presence.",
+      'Technical SEO, structured data, search intent architecture, and content strategy built to grow qualified organic visibility.',
     longDescription:
-      "We plan and manage social media campaigns that boost brand awareness, encourage engagement, and drive conversions across today's most impactful platforms.",
-    icon: <Share2 className="w-6 h-6" />,
-    slug: "social-media-management",
-    href: "/services/social-media-management",
-    color: "#7c3aed",
+      'Our SEO work complements well-engineered websites with clean heading hierarchy, keyword-focused landing pages, local map optimization, and Search Console diagnostics.',
+    icon: <Search className="w-5 h-5" />,
+    slug: 'seo-services',
+    href: '/services/seo-services',
+    category: 'Supporting',
     features: [
-      "Social Media Strategy",
-      "Content Creation",
-      "Paid Advertising",
-      "Engagement & Community Building",
-      "Analytics & Reporting",
-      "Influencer Partnerships",
+      'Technical & Core Web Vitals Audits',
+      'On-Page & Metadata Architecture',
+      'Schema.org JSON-LD Setup',
+      'Local & Google Business Optimization',
+      'Educational Content Strategy',
+      'Search Console Reporting',
+    ],
+  },
+  {
+    title: 'Digital Marketing',
+    description:
+      'Targeted Google Search and social ad campaigns paired with conversion landing pages and analytics tracking.',
+    longDescription:
+      'We align paid acquisition with fast, dedicated landing pages and transparent CRM attribution so marketing budgets target genuine enquiries rather than vanity clicks.',
+    icon: <BarChart3 className="w-5 h-5" />,
+    slug: 'digital-marketing',
+    href: '/services/digital-marketing',
+    category: 'Supporting',
+    features: [
+      'Google Search & Display Ads',
+      'Meta (Instagram/Facebook) Campaigns',
+      'Conversion Landing Funnels',
+      'GA4 & Pixel Attribution',
+      'Lead Qualification Tracking',
+      'Monthly Performance Reviews',
+    ],
+  },
+  {
+    title: 'Social Media Management',
+    description:
+      'Consistent visual storytelling, short-form reels, and brand content systems that reinforce audience trust.',
+    longDescription:
+      'Thoughtful visual design, editorial calendars, and community presence aligned closely with your website and brand voice.',
+    icon: <Share2 className="w-5 h-5" />,
+    slug: 'social-media-management',
+    href: '/services/social-media-management',
+    category: 'Supporting',
+    features: [
+      'Content & Editorial Calendar',
+      'Reels & Carousel Production',
+      'Brand Consistency System',
+      'Audience Engagement Workflows',
+      'Link-in-Bio Funnel Alignment',
+      'Monthly Growth Insights',
+    ],
+  },
+  {
+    title: 'Mobile Apps',
+    description:
+      'Cross-platform iOS and Android companion applications built with React Native or Flutter to extend your web platform.',
+    longDescription:
+      'When customer or team workflows require mobile push notifications, offline access, or native device capabilities, we engineer reliable cross-platform apps sharing your backend API.',
+    icon: <Smartphone className="w-5 h-5" />,
+    slug: 'mobile-apps',
+    category: 'Supporting',
+    features: [
+      'Cross-Platform iOS & Android',
+      'Shared REST/GraphQL Backends',
+      'Offline & Local Storage Support',
+      'Push Notification Integration',
+      'App Store & Play Store Release',
+      'Ongoing Compatibility Maintenance',
     ],
   },
 ];
 
-export default function ServicesSection({ showAll = false }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  useSectionMotion(sectionRef, '[data-service-grid] > *');
+export default function ServicesSection({ showAll = false }: { showAll?: boolean }) {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Always render all services; use CSS to hide extras on mobile to avoid CLS
   const displayServices = showAll ? services : services.slice(0, 6);
 
-  const openModal = (service: Service) => {
-    setSelectedService(service);
-    setIsModalOpen(true);
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    document.body.style.overflow = "unset";
-  };
-
   return (
-    <section ref={sectionRef} id="services" data-gsap-section className="py-8 md:py-16 px-4 md:px-8 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
+    <section id="services" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200/70">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-600">
+              Service Directory
+            </p>
+            <h2 className="mt-2 text-3xl md:text-4xl font-bold text-slate-950 tracking-tight">
+              Websites First. Growth Services Where Needed.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600">
+              Every capability is designed to reinforce your digital presence cleanly without unnecessary complexity.
+            </p>
+          </div>
+          <Link
+            href="/contact?type=web_dev"
+            className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-red-700 transition-colors shrink-0 shadow-xs"
+          >
+            Request Project Scope <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
-        {/* Service Cards */}
-        <div data-service-grid className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
-          {displayServices.map((service, index) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {displayServices.map((service) => {
             const cardClasses =
-              "group relative flex flex-col h-full w-full bg-white rounded-2xl p-3 md:p-7 cursor-pointer border border-gray-100 hover:border-gray-200 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 text-left";
-            const cardContent = (
-              <>
-                {/* Colored top accent */}
-                <div
-                  className="absolute top-0 left-6 right-6 h-0.5 rounded-b-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ backgroundColor: service.color }}
-                />
+              'group relative flex flex-col h-full w-full bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 hover:border-red-300 hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)] hover:-translate-y-0.5 transition-all duration-200 text-left cursor-pointer';
 
-                {/* Icon */}
-                <div
-                  className="w-8 h-8 md:w-12 md:h-12 rounded-xl flex items-center justify-center mb-2 md:mb-5 transition-all duration-500 group-hover:scale-110"
-                  style={{
-                    backgroundColor: `${service.color}10`,
-                    color: service.color,
-                  }}
-                >
-                  {service.icon}
+            const inner = (
+              <>
+                <div className="flex items-center justify-between mb-5">
+                  <div className="h-11 w-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
+                    {service.icon}
+                  </div>
+                  <span
+                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${
+                      service.category === 'Primary'
+                        ? 'bg-red-50 text-red-700'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {service.category === 'Primary' ? 'Core Service' : 'Growth Support'}
+                  </span>
                 </div>
 
-                <h3 className="text-sm md:text-lg font-bold mb-1 md:mb-3 text-gray-900 group-hover:text-gray-800 transition-colors">
+                <h3 className="text-lg font-bold text-slate-950 group-hover:text-red-600 transition-colors">
                   {service.title}
                 </h3>
 
-                <p className="text-gray-500 text-xs md:text-sm leading-snug md:leading-relaxed mb-2 md:mb-5 line-clamp-3 md:line-clamp-none">
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
                   {service.description}
                 </p>
 
-                <div
-                  className="inline-flex items-center text-xs md:text-sm font-semibold transition-all duration-300 group-hover:gap-2 mt-auto"
-                  style={{ color: service.color }}
-                >
-                  Learn more <ArrowRight className="ml-1 h-3.5 w-3.5 md:h-4 md:w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ul className="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+                  {service.features.slice(0, 3).map((feat) => (
+                    <li key={feat} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 pt-3 border-t border-slate-100 inline-flex items-center justify-between w-full text-xs font-semibold text-slate-900 group-hover:text-red-600">
+                  <span>{service.href ? 'Explore service details' : 'View mobile app scope'}</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </>
             );
 
-            return (
-              <div
+            return service.href ? (
+              <Link key={service.slug} href={service.href} className={cardClasses}>
+                {inner}
+              </Link>
+            ) : (
+              <button
                 key={service.slug}
-                className={!showAll && index >= 4 ? 'hidden md:block' : ''}
+                type="button"
+                onClick={() => setSelectedService(service)}
+                className={cardClasses}
               >
-                {service.href ? (
-                  <Link href={service.href} className={cardClasses}>
-                    {cardContent}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => openModal(service)}
-                    className={cardClasses}
-                  >
-                    {cardContent}
-                  </button>
-                )}
-              </div>
+                {inner}
+              </button>
             );
           })}
         </div>
 
-        {!showAll && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mt-7 md:mt-14"
+        {/* Bottom Cross-Links to Specialized Industry Websites */}
+        <div className="mt-10 rounded-2xl border border-slate-200/90 bg-gradient-to-r from-slate-50 via-white to-red-50/40 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <h3 className="text-lg font-bold text-slate-950">Looking for Industry-Specific Website Solutions?</h3>
+            <p className="mt-1 text-xs text-slate-600">
+              Explore tailored pages for schools, colleges, universities, restaurants, gyms, hospitals, real estate, and hotels.
+            </p>
+          </div>
+          <Link
+            href="/industries"
+            className="inline-flex items-center gap-2 rounded-xl bg-red-600 hover:bg-red-700 px-5 py-2.5 text-xs font-bold text-white transition-colors shrink-0"
           >
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-red-600 text-white text-sm font-semibold rounded-full hover:bg-red-700 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/20"
-            >
-              View All Services
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
-        )}
+            Browse All 15 Industries <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {isModalOpen && selectedService && (
-          <div className="fixed inset-0 z-[9999] overflow-y-auto">
-            <div className="flex min-h-screen items-center justify-center p-4">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-                onClick={closeModal}
-              />
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                transition={{ duration: 0.25 }}
-                className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden z-[9999]"
+      {/* Modal for unlinked supporting service (Mobile Apps) */}
+      {selectedService && (
+        <div className="fixed inset-0 z-[9999] overflow-y-auto flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div className="flex items-center gap-3.5">
+                <div className="h-11 w-11 rounded-xl bg-red-600 text-white flex items-center justify-center">
+                  {selectedService.icon}
+                </div>
+                <h3 className="text-xl font-bold text-slate-950">{selectedService.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                className="p-2 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-900"
+                aria-label="Close dialog"
               >
-                {/* Modal header with color accent */}
-                <div
-                  className="p-6 border-b border-gray-100"
-                  style={{ background: `linear-gradient(135deg, ${selectedService.color}08 0%, transparent 100%)` }}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center"
-                        style={{
-                          backgroundColor: `${selectedService.color}15`,
-                          color: selectedService.color,
-                        }}
-                      >
-                        {selectedService.icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-gray-900">
-                        {selectedService.title}
-                      </h3>
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-6">
+              <p className="text-sm text-slate-600 leading-relaxed">{selectedService.longDescription}</p>
+              <div>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  Key Capabilities
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {selectedService.features.map((f) => (
+                    <div key={f} className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-medium text-slate-800">
+                      <CheckCircle2 className="w-4 h-4 text-red-600 shrink-0" />
+                      <span>{f}</span>
                     </div>
-                    <button
-                      onClick={closeModal}
-                      className="p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-all"
-                      aria-label="Close modal"
-                    >
-                      <X className="h-5 w-5" />
-                    </button>
-                  </div>
+                  ))}
                 </div>
-
-                <div className="p-6 max-h-[70vh] overflow-y-auto">
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    {selectedService.longDescription}
-                  </p>
-                  <h4 className="text-lg font-bold mb-4 text-gray-900">
-                    Key Features
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
-                    {selectedService.features.map((feature, index) => (
-                      <div key={index} className="flex items-center gap-3 p-3 rounded-lg bg-gray-50">
-                        <div
-                          className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
-                          style={{ backgroundColor: `${selectedService.color}15`, color: selectedService.color }}
-                        >
-                          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                        <span className="text-gray-700 text-sm">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="pt-6 border-t border-gray-100">
-                    <p className="text-gray-500 text-sm mb-4">
-                      Ready to discuss your {selectedService.title.toLowerCase()} needs?
-                    </p>
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white text-sm font-semibold rounded-full hover:bg-red-700 transition-all duration-300"
-                    >
-                      Get in Touch <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
+              </div>
+              <div className="pt-4 border-t border-slate-100 flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedService(null)}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Close
+                </button>
+                <Link
+                  href="/contact?type=web_dev"
+                  onClick={() => setSelectedService(null)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold"
+                >
+                  Discuss Mobile App Scope <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </section>
   );
 }

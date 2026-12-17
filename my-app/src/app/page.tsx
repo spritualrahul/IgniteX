@@ -1,28 +1,30 @@
 import { Metadata } from 'next';
-import { ReviewSchema, AggregateRatingSchema, BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
+import { BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
 import ClientPage from './client-page';
 
 export const metadata: Metadata = {
-  title: 'Top Web Development & Digital Marketing Agency in Jamshedpur',
-  description: 'IgniteX is a premium digital agency in Jamshedpur specializing in web development, SEO, digital marketing, UI/UX design, and e-commerce solutions. 50+ projects delivered with 80% average ROI.',
+  title: {
+    absolute: 'IgniteX | Website Development, E-commerce & Landing Page Agency',
+  },
+  description:
+    'IgniteX builds professional business websites, landing pages, e-commerce stores and custom web solutions for businesses, schools, restaurants and brands worldwide.',
   keywords: [
-    'website development agency Jamshedpur',
-    'digital marketing agency Jamshedpur',
-    'SEO services Jamshedpur',
-    'web development company India',
-    'e-commerce development',
-    'UI/UX design services',
-    'performance marketing',
-    'lead generation agency',
-    'branding agency India',
-    'social media marketing',
+    'website development agency',
+    'custom website development company',
+    'ecommerce website development',
+    'landing page development',
+    'business website development',
+    'school website development',
+    'restaurant website design',
+    'website development agency India',
   ],
   alternates: {
     canonical: 'https://www.ignitexsolution.com',
   },
   openGraph: {
-    title: 'IgniteX - Premium Web Development & Digital Marketing Agency',
-    description: 'Transform your digital presence with premium web development, SEO, and digital marketing services. 50+ projects, 98% client satisfaction.',
+    title: 'IgniteX | Website Development, E-commerce & Landing Page Agency',
+    description:
+      'Websites That Build Trust. Digital Experiences That Drive Growth. High-performing websites, landing pages, e-commerce stores, and web applications worldwide.',
     url: 'https://www.ignitexsolution.com',
     siteName: 'IgniteX',
     images: [
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'IgniteX - Premium Digital Agency | Beyond Deadline Before Time',
+        alt: 'IgniteX — Website Development & Digital Solutions Agency',
       },
     ],
     locale: 'en_US',
@@ -38,8 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'IgniteX - Premium Web Development & Digital Marketing Agency',
-    description: 'Transform your digital presence with premium web development, SEO, and growth marketing. 50+ projects, 98% satisfaction.',
+    title: 'IgniteX | Website Development, E-commerce & Landing Page Agency',
+    description:
+      'Websites That Build Trust. Digital Experiences That Drive Growth. Serving businesses, institutions, and brands worldwide.',
     images: ['/images/twitter-image.jpg'],
     creator: '@ignitex',
   },
@@ -48,55 +51,62 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      {/* Structured Data - Breadcrumb */}
       <BreadcrumbListSchema
-        items={[
-          { name: 'Home', url: 'https://www.ignitexsolution.com' },
-        ]}
+        items={[{ name: 'Home', url: 'https://www.ignitexsolution.com' }]}
       />
 
-      {/* Structured Data - Reviews */}
-      <ReviewSchema
-        reviews={[
-          { author: 'Layak Singh', datePublished: '2024-09-15', reviewBody: 'IgniteX transformed our digital infrastructure with their cutting-edge AI solutions. Their team delivered exceptional results that exceeded our expectations.', ratingValue: 5 },
-          { author: 'Rahul Sharma', datePublished: '2024-08-22', reviewBody: 'The platform built by IgniteX has been instrumental in scaling our fitness business. Their attention to detail and technical expertise is unmatched.', ratingValue: 5 },
-          { author: 'Priya Patel', datePublished: '2024-07-10', reviewBody: 'Working with IgniteX was a game-changer for our digital marketing strategy. Their innovative approach delivered outstanding results.', ratingValue: 5 },
-          { author: 'Amit Verma', datePublished: '2024-06-05', reviewBody: 'The team at IgniteX built us a robust fintech solution that handles thousands of transactions daily with zero downtime.', ratingValue: 5 },
-          { author: 'Dhivya Mohan', datePublished: '2025-03-12', reviewBody: 'IgniteX built a stunning, modern website for Kalam Study Hall that perfectly captures our educational vision. The responsive design and smooth user experience have significantly boosted our online enrollments.', ratingValue: 5 },
-          { author: 'Dr. P. Manorama', datePublished: '2026-08-06', reviewBody: 'IgniteX understood the heart of our NGO and built a website that presents our work with dignity and clarity. The new design helps visitors understand our mission, explore our projects, and support the children and communities we serve.', ratingValue: 5 },
-        ]}
+      <ServiceSchema
+        name="Custom Website Development"
+        description="High-performing business, corporate, school, restaurant, gym, real estate, and healthcare websites engineered with modern Next.js and SEO foundations."
+        url="https://www.ignitexsolution.com/website-development"
       />
-      <AggregateRatingSchema ratingValue={5} reviewCount={6} />
+      <ServiceSchema
+        name="E-commerce Website Development"
+        description="Custom online stores featuring product catalogues, filtering, cart, checkout, payment gateway integration, and store dashboards."
+        url="https://www.ignitexsolution.com/ecommerce-website-development"
+      />
+      <ServiceSchema
+        name="Landing Page Development"
+        description="Conversion-focused campaign landing pages engineered for speed, clear calls to action, and measurable lead generation."
+        url="https://www.ignitexsolution.com/landing-page-development"
+      />
+      <ServiceSchema
+        name="Custom Web Application Development"
+        description="Scalable web applications, client portals, CRM systems, and AI-assisted business tools built with React, Next.js, and PostgreSQL."
+        url="https://www.ignitexsolution.com/web-application-development"
+      />
 
-      {/* Structured Data - Service */}
-      <ServiceSchema name="Web Development" description="Custom, high-performance websites and web applications built with cutting-edge technologies like React, Next.js, and Node.js." url="https://www.ignitexsolution.com/services/web-development" />
-      <ServiceSchema name="Digital Marketing" description="Data-driven digital marketing strategies including PPC, content marketing, and social media that maximize ROI." url="https://www.ignitexsolution.com/services/digital-marketing" />
-      <ServiceSchema name="SEO Services" description="Proven SEO strategies and technical optimization to dominate search rankings and drive organic traffic." url="https://www.ignitexsolution.com/services/seo-services" />
-      <ServiceSchema name="Social Media Management" description="Instagram-first social media management, reel creation, carousel design, community management and growth campaigns." url="https://www.ignitexsolution.com/services/social-media-management" />
-
-      {/* Structured Data - FAQ */}
       <FAQSchema
         faqs={[
-          { question: 'What services does IgniteX offer?', answer: 'IgniteX offers comprehensive digital services including web development, SEO, digital marketing, performance marketing, social media management, branding, UI/UX design, lead generation, e-commerce solutions, and business growth consulting.' },
-          { question: 'How long does a typical project take?', answer: 'Timelines vary based on scope. A standard website takes 4-6 weeks, while complex web applications can take 8-12 weeks. We pride ourselves on delivering ahead of schedule.' },
-          { question: 'Do you offer ongoing support and maintenance?', answer: 'Yes, we offer flexible maintenance plans including performance monitoring, security updates, content updates, and 24/7 priority support.' },
-          { question: 'What is your pricing structure?', answer: 'We offer transparent, project-based pricing with no hidden fees. Our packages range from startup-friendly tiers to enterprise solutions. Contact us for a custom quote.' },
-          { question: 'Can you work with our existing tech stack?', answer: 'Absolutely! Our team is proficient across all major technologies including React, Next.js, WordPress, Shopify, and custom stacks. We integrate seamlessly with existing infrastructure.' },
-          { question: 'Do you guarantee results for SEO and marketing?', answer: 'While no ethical agency guarantees specific rankings, we guarantee measurable improvement. Our clients typically see 80-300% improvement in key metrics within the first 6 months.' },
+          {
+            question: 'What is IgniteX’s primary focus?',
+            answer:
+              'IgniteX is a website development and digital solutions agency. We design and engineer custom business websites, high-converting landing pages, e-commerce stores, industry portals, and custom web applications, supported by technical SEO and digital growth services.',
+          },
+          {
+            question: 'Do you serve clients outside Jamshedpur and India?',
+            answer:
+              'Yes. Headquartered in Jamshedpur, Jharkhand (India), we deliver website development projects across major Indian cities (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata) and internationally for clients in Europe, the USA, UK, UAE, Canada, Australia, and Singapore.',
+          },
+          {
+            question: 'How long does it take to build a custom website?',
+            answer:
+              'A focused landing page typically takes 1–2 weeks, business and institutional websites take 3–6 weeks, and custom e-commerce stores or web applications take 6–12 weeks depending on integrations and content readiness.',
+          },
+          {
+            question: 'Which industries do you specialize in?',
+            answer:
+              'We build purpose-built websites for schools, colleges, universities, coaching institutes, restaurants, gyms, hospitals and clinics, real estate builders, hotels, fashion and retail brands, startups, and B2B consulting firms.',
+          },
+          {
+            question: 'Are your websites mobile-friendly and SEO-ready?',
+            answer:
+              'Yes. Every website is built mobile-first with clean heading structure, metadata, canonical URLs, XML sitemaps, Schema.org structured data, fast image delivery, and accessibility best practices.',
+          },
         ]}
       />
 
       <main className="min-h-screen bg-white relative overflow-hidden">
-        {/*
-          Screen-reader-only content for accessibility and SEO.
-          sr-only is NOT cloaking — it uses the same content as the visible page.
-          Visible H1 lives inside CyclingHeadline in ClientPage.
-        */}
-        <h1 className="sr-only">
-          Web Development &amp; Digital Marketing Agency in Jamshedpur | IgniteX
-        </h1>
-
-        {/* Actual visual UI — rendered by client component */}
         <ClientPage />
       </main>
     </>

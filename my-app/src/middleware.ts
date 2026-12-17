@@ -5,6 +5,15 @@ const PRIVATE_PAGE_PREFIXES = ['/dashboard', '/login', '/reset-password', '/setu
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get('host')?.split(':')[0]?.toLowerCase();
+
+  // Canonicalize apex domain -> www.ignitexsolution.com in production
+  if (host === 'ignitexsolution.com') {
+    const canonicalUrl = new URL(request.url);
+    canonicalUrl.protocol = 'https:';
+    canonicalUrl.host = 'www.ignitexsolution.com';
+    return NextResponse.redirect(canonicalUrl, 301);
+  }
 
   const isDashboard = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
   const isPrivatePage = PRIVATE_PAGE_PREFIXES.some(
@@ -35,5 +44,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/login', '/reset-password', '/setup'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp|gif|ico|woff|woff2)$).*)',
+  ],
 };

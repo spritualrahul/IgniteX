@@ -377,7 +377,7 @@ export default function SocialMediaManagementPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 rounded-xl bg-slate-950 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-300"
+              className="inline-flex items-center gap-3 rounded-xl bg-red-600 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200"
             >
               Get In Touch
               <ArrowRight className="h-4 w-4" />

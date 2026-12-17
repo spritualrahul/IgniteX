@@ -26,7 +26,8 @@ export function OrganizationSchema() {
         alternateName: 'IgniteX Solutions',
         url: 'https://www.ignitexsolution.com',
         logo: 'https://www.ignitexsolution.com/logo.webp',
-        description: 'Leading website development and digital marketing agency in Jamshedpur offering custom web design, e-commerce solutions, and full-stack development.',
+        description:
+          'International website development and digital solutions agency building custom websites, landing pages, e-commerce stores, and web applications for organizations worldwide.',
         foundingDate: '2020',
         sameAs: [
           'https://www.instagram.com/ignitex_solutions',
@@ -37,7 +38,7 @@ export function OrganizationSchema() {
           telephone: '+91-8935860306',
           contactType: 'customer service',
           email: 'contact@ignitexsolution.com',
-          areaServed: 'IN',
+          areaServed: ['Worldwide', 'IN', 'US', 'GB', 'AE', 'CA', 'AU', 'SG'],
           availableLanguage: ['English', 'Hindi'],
         },
         address: {
@@ -56,7 +57,7 @@ export function WebSiteSchema() {
     <JsonLd
       data={{
         '@type': 'WebSite',
-        name: 'IgniteX - Web Development & Digital Marketing Agency',
+        name: 'IgniteX — Website Development, E-commerce & Landing Page Agency',
         url: 'https://www.ignitexsolution.com',
       }}
     />
@@ -67,17 +68,17 @@ export function LocalBusinessSchema() {
   return (
     <JsonLd
       data={{
-        '@type': 'LocalBusiness',
+        '@type': 'ProfessionalService',
         '@id': 'https://www.ignitexsolution.com/#localbusiness',
         name: 'IgniteX',
         image: 'https://www.ignitexsolution.com/logo.webp',
-        description: 'Leading website development and digital marketing agency in Jamshedpur. 50+ websites launched with 80% average ROI for clients.',
+        description:
+          'Website development and digital solutions agency headquartered in Jamshedpur, Jharkhand, serving clients across India and international markets.',
         url: 'https://www.ignitexsolution.com',
         telephone: '+91-8935860306',
         email: 'contact@ignitexsolution.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Jamshedpur',
           addressLocality: 'Jamshedpur',
           addressRegion: 'Jharkhand',
           postalCode: '831001',
@@ -102,13 +103,6 @@ export function LocalBusinessSchema() {
             closes: '16:00',
           },
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: 5,
-          reviewCount: 6,
-          bestRating: 5,
-          worstRating: 1,
-        },
         priceRange: '$$',
         sameAs: [
           'https://www.ignitexsolution.com/#organization',
@@ -155,10 +149,7 @@ export function ServiceSchema({
           name: 'IgniteX',
           url: 'https://www.ignitexsolution.com',
         },
-        areaServed: {
-          '@type': 'Country',
-          name: 'India',
-        },
+        areaServed: ['Worldwide', 'India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Canada', 'Australia', 'Singapore'],
         description,
         url,
         offers: {
@@ -166,6 +157,84 @@ export function ServiceSchema({
           availability: 'https://schema.org/InStock',
           priceRange: '$$',
         },
+      }}
+    />
+  );
+}
+
+export function ArticleSchema({
+  headline,
+  description,
+  url,
+  datePublished,
+  dateModified,
+  authorName,
+  imageUrl,
+  keywords,
+}: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName: string;
+  imageUrl?: string;
+  keywords?: string[];
+}) {
+  return (
+    <JsonLd
+      data={{
+        '@type': 'Article',
+        headline,
+        description,
+        url,
+        datePublished,
+        dateModified: dateModified || datePublished,
+        author: {
+          '@type': authorName === 'IgniteX Team' || authorName === 'IgniteX' ? 'Organization' : 'Person',
+          name: authorName,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'IgniteX Solutions',
+          url: 'https://www.ignitexsolution.com',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://www.ignitexsolution.com/logo.webp',
+          },
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
+        },
+        ...(imageUrl ? { image: imageUrl } : {}),
+        ...(keywords?.length ? { keywords: keywords.join(', ') } : {}),
+      }}
+    />
+  );
+}
+
+export function PersonSchema({
+  name,
+  jobTitle,
+  url,
+}: {
+  name: string;
+  jobTitle: string;
+  url?: string;
+}) {
+  return (
+    <JsonLd
+      data={{
+        '@type': 'Person',
+        name,
+        jobTitle,
+        worksFor: {
+          '@type': 'Organization',
+          name: 'IgniteX Solutions',
+          url: 'https://www.ignitexsolution.com',
+        },
+        ...(url ? { url } : {}),
       }}
     />
   );

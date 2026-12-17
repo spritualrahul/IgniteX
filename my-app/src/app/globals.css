@@ -30,6 +30,8 @@
   --font-sans: var(--font-inter);
   --font-oswald: var(--font-oswald);
   --animate-scroll-infinite: scroll-infinite 30s linear infinite;
+  --animate-marquee-left: scroll-marquee-left 20s linear infinite;
+  --animate-marquee-right: scroll-marquee-right 22s linear infinite;
 }
 
 @keyframes scroll-infinite {
@@ -38,6 +40,24 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 }
 

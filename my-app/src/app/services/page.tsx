@@ -5,26 +5,26 @@ import ServicesSection from '@/components/ServicesSection';
 import ServicesHero from './ServicesHero';
 
 export const metadata: Metadata = {
-  title: 'Our Services — Web, SEO & Marketing | IgniteX',
-  description: 'Explore our comprehensive range of digital services including web development, mobile apps, digital marketing, SEO, UI/UX design, and e-commerce solutions. 50+ projects delivered, 80% average ROI.',
+  title: 'Website Development & Digital Services | IgniteX',
+  description:
+    'Explore IgniteX website development services—custom business websites, landing pages, e-commerce stores, industry portals, web apps, plus supporting SEO and digital marketing.',
   keywords: [
-    'web development services',
-    'mobile app development',
-    'digital marketing services',
+    'website development services',
+    'custom business website development',
+    'e-commerce website development',
+    'landing page development',
+    'web application development',
     'SEO services',
-    'UI/UX design',
-    'e-commerce solutions',
-    'digital transformation',
-    'graphic design services',
-    'branding services',
+    'digital marketing services',
     'IgniteX services',
   ],
   alternates: {
     canonical: 'https://www.ignitexsolution.com/services',
   },
   openGraph: {
-    title: 'Our Services | IgniteX - Complete Digital Solutions',
-    description: 'Professional web development, mobile apps, digital marketing, and creative solutions. 50+ projects launched with 80% average ROI for clients.',
+    title: 'Website Development & Digital Services | IgniteX',
+    description:
+      'Custom websites, landing pages, e-commerce storefronts, and supporting SEO & digital growth solutions for organizations worldwide.',
     url: 'https://www.ignitexsolution.com/services',
     siteName: 'IgniteX',
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'IgniteX Services - Web Development & Digital Marketing',
+        alt: 'IgniteX Services — Website Development & Digital Solutions',
       },
     ],
     locale: 'en_US',
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Our Services | IgniteX',
-    description: 'Professional web development, mobile apps, and digital transformation services.',
+    title: 'Website Development & Digital Services | IgniteX',
+    description: 'Custom websites, landing pages, e-commerce stores, and web applications built for global growth.',
     images: ['/images/twitter-image.jpg'],
     creator: '@ignitex',
   },

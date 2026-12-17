@@ -15,21 +15,14 @@ type NavbarProps = {
 
 export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
   const router = useRouter();
   const navRef = useRef<HTMLElement>(null);
-
-  useGSAP(() => {
-    gsap.fromTo(navRef.current, { autoAlpha: 0, y: -20 }, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.72,
-      ease: 'power3.out',
-      clearProps: 'transform,visibility',
-    });
-  }, { scope: navRef });
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useGSAP(() => {
     if (!isOpen) return;
@@ -45,14 +38,25 @@ export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
     });
   }, { scope: navRef, dependencies: [isOpen], revertOnUpdate: true });
 
+  const revealNavbar = useCallback(() => {
+    setIsVisible(true);
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+    }
+    hideTimerRef.current = setTimeout(() => {
+      setIsVisible(false);
+    }, 2400);
+  }, []);
+
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
+      revealNavbar();
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
         setIsScrolled(window.scrollY > 10);
-        
+
         // Update active section based on scroll position for home page
         if (pathname === '/') {
           const sections = ['work', 'testimonials', 'contact'];
@@ -69,7 +73,7 @@ export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
               }
             }
           }
-          
+
           // If not in any section, we're at the top (home)
           if (window.scrollY < 100) {
             setActiveSection('/');
@@ -79,9 +83,23 @@ export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
       });
     };
 
+    const handleActivity = () => {
+      revealNavbar();
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
+    window.addEventListener("mousemove", handleActivity, { passive: true });
+    window.addEventListener("touchstart", handleActivity, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("mousemove", handleActivity);
+      window.removeEventListener("touchstart", handleActivity);
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current);
+      }
+    };
+  }, [pathname, revealNavbar]);
 
   // Set initial active section based on pathname
   useEffect(() => {
@@ -129,21 +147,38 @@ export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
 
   const navItems = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
+    { name: "Websites", href: "/website-development" },
+    { name: "Industries", href: "/industries" },
     { name: "Services", href: "/services" },
-    { name: "Portfolio", href: "#work" },
-    { name: "Teams", href: "/team" },
-    { name: "Careers", href: "/careers" },
+    { name: "About", href: "/about" },
     { name: "Blog", href: "/blog" },
   ];
+
+  const showNav = isVisible || isHovered || isOpen;
 
   return (
     <nav
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        revealNavbar();
+      }}
+      onFocus={() => setIsHovered(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsHovered(false);
+          revealNavbar();
+        }
+      }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        showNav
+          ? "translate-y-0 opacity-100 pointer-events-auto"
+          : "-translate-y-full opacity-0 pointer-events-none"
+      } ${
         isScrolled
-          ? "bg-white shadow-md"
-          : "bg-white/95 backdrop-blur-sm"
+          ? "bg-white/95 backdrop-blur-md shadow-md"
+          : "bg-white/95 backdrop-blur-sm border-b border-slate-100"
       }`}
     >
       <div
@@ -161,7 +196,7 @@ export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
 >
   {simpleBrand ? (
     <span className="group relative flex items-end text-[31px] font-black leading-none tracking-[-0.05em] text-slate-950 md:text-[34px]">
-      <span>ignite</span>
+      <span>Ignite</span>
       <span className="relative ml-0.5 text-[35px] md:text-[38px]">
         <span className="text-slate-950">X</span>
         <span
@@ -180,7 +215,7 @@ export function Navbar({ simpleBrand = true, spacious = true }: NavbarProps) {
   <div className="flex flex-col group">
     <div className="relative flex items-end pb-1">
       <span className="text-3xl md:text-4xl font-extrabold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-red-600 via-red-700 to-red-800 transition-all duration-500 group-hover:from-red-500 group-hover:to-red-700">
-        ignite
+        Ignite
       </span>
       <span className="relative">
         <span className="text-4xl md:text-5xl font-black leading-none text-gray-900">X</span>

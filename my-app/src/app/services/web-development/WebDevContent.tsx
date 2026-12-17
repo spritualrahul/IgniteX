@@ -213,7 +213,7 @@ const projects = [
     title: 'CHES Chennai',
     description: 'A compassionate NGO website for CHES (Community Health Education Society), Chennai, built to showcase programs, projects, gallery moments, donation pathways, and impact stories with a clear, accessible interface.',
     image: '/images/projects/ches-chennai.webp',
-    url: 'https://www.cheschennnai.com',
+    url: 'https://www.cheschennai.com',
     technologies: ['Next.js', 'Tailwind CSS', 'Responsive Design', 'Donation UX'],
     testimonial: {
       text: "IgniteX understood the heart of our NGO and built a website that presents our work with dignity and clarity. The new design helps visitors understand our mission, explore our projects, and support the children and communities we serve.",
@@ -225,7 +225,7 @@ const projects = [
     title : "Edutrack",
     description : "EduTrack is a comprehensive school management system designed to streamline administrative tasks and enhance the educational experience for schools, teachers, and parents.",
     image : "/edutrack.webp",
-    url : "https://edutrack-frontend-seven.vercel.app/",
+    url : "https://edutrack-eight-nu.vercel.app/",
     technologies : ["FastAPI", "PostgreSQL", "Socket.io", "Next js, neon db"],
     testimonial : {
       text : "EduTrack is a game-changer for our school. It has simplified our administrative tasks and improved communication between teachers and parents. The interface is clean and easy to use, and the features are exactly what we needed.",
