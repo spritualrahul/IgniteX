@@ -9,6 +9,8 @@ const PartnersSection = () => {
   useSectionMotion(sectionRef);
   const partners = [
     { name: 'Tata Foundation', logo: '/images/partners/tata-foundation.svg', alt: 'Tata Foundation Partner' },
+{ name: 'Bharat CFD Solution', logo: '/images/partners/bharat-cfd.svg', alt: 'Bharat CFD Solution Partner', scale: 1.6 },
+{ name: 'Nivas by MB Furnishing', logo: '/images/partners/nivas-mb-furnishing.svg', alt: 'Nivas by MB Furnishing Partner', scale: 1.4 },
     { name: 'Artivatic', logo: '/images/partners/artivatic.svg', alt: 'Artivatic Partner' },
     { name: 'AWS', logo: '/images/partners/aws.svg', alt: 'AWS Partner' },
     { name: 'Ches', logo: '/images/partners/ches.jpeg', alt: 'Ches Partner' },
@@ -64,13 +66,14 @@ const PartnersSection = () => {
               style={{ minWidth: '140px' }}
             >
               <div className="w-32 h-16 sm:w-36 sm:h-20 md:w-44 md:h-24 flex items-center justify-center p-3 sm:p-4 rounded-lg transition-all duration-300 group-hover:-translate-y-1">
-                <Image
-                  src={partner.logo}
-                  alt={partner.alt}
-                  width={160}
-                  height={60}
-                  className="w-full h-full object-contain opacity-100 grayscale-0 transition-all duration-500"
-                />
+<Image
+  src={partner.logo}
+  alt={partner.alt}
+  width={160}
+  height={60}
+  style={{ transform: `scale(${partner.scale ?? 1})` }}
+  className="w-full h-full object-contain opacity-100 grayscale-0 transition-all duration-500"
+/>
               </div>
             </div>
           ))}

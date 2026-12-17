@@ -54,6 +54,22 @@ const testimonials = [
       'IgniteX understood the heart of our NGO and built a website that presents our work with dignity and clarity. The new design helps visitors understand our mission, explore our projects, and support the children and communities we serve.',
     rating: 5,
   },
+    {
+    id: 7,
+    name: 'REPLACE WITH REAL NAME',
+    role: 'Founder, Bharat CFD Solution',
+    content:
+      'I had a wonderful experience working with the team at IgniteX for the development of my company website. The work has been truly marvelous and I am extremely satisfied with the final outcome. From understanding my business requirements to translating my vision into a professional and visually appealing website, the team demonstrated excellent creativity, technical expertise, dedication, and attention to detail. What I particularly appreciated was their professionalism, responsiveness, willingness to accommodate feedback, and commitment to delivering quality work. I genuinely appreciate their efforts in helping establish a strong online presence for Bharat CFD Solution. I would highly recommend IgniteX to anyone looking for a reliable, creative, and professional website development team.',
+    rating: 5,
+  },
+    {
+    id: 8,
+    name: 'MB Furnishing',
+    role: 'Owner, Nivas by MB Furnishing',
+    content:
+      'IgniteX designed a clean and elegant website for Nivas by MB Furnishing. They understood our brand, delivered on time, and were quick to respond to every change we asked for. The site shows our furnishing collection beautifully. Highly recommended!',
+    rating: 5,
+  },
 ];
 
 // Card width/gap must match the Tailwind classes on TestimonialCard below
@@ -80,22 +96,27 @@ function getDuration(width: number) {
 }
 
 function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[number] }) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = testimonial.content.length > 200;
+
   return (
-    <div
-      className="flex-shrink-0 group w-[80vw] max-w-[340px] mr-4 sm:w-[360px] sm:mr-6 md:w-[400px] md:mr-8"
-    >
-      <div
-        className="relative h-full p-5 sm:p-6 md:p-8 rounded-2xl border border-gray-100 transition-all duration-500 group-hover:border-red-500/20 group-hover:shadow-xl bg-gray-50 group-hover:bg-white"
-      >
-        {/* Quote icon */}
+    <div className="flex-shrink-0 group w-[80vw] max-w-[340px] mr-4 sm:w-[360px] sm:mr-6 md:w-[400px] md:mr-8">
+      <div className="relative h-full p-5 sm:p-6 md:p-8 rounded-2xl border border-gray-100 transition-colors duration-300 group-hover:border-red-500/20 group-hover:shadow-xl bg-gray-50 group-hover:bg-white">
         <Quote className="w-7 h-7 sm:w-8 sm:h-8 text-red-500/30 mb-3 sm:mb-4 group-hover:text-red-500/50 transition-colors duration-300" />
 
-        {/* Review text */}
-        <p className="text-gray-600 mb-5 sm:mb-6 leading-relaxed text-sm group-hover:text-gray-700 transition-colors duration-300">
+        <p className={`text-gray-600 leading-relaxed text-sm group-hover:text-gray-700 transition-colors duration-300 ${isLong ? 'mb-2' : 'mb-5 sm:mb-6'} ${expanded ? '' : 'line-clamp-5'}`}>
           &quot;{testimonial.content}&quot;
         </p>
 
-        {/* Stars */}
+        {isLong && (
+          <button
+            onClick={() => setExpanded((e) => !e)}
+            className="text-red-500 text-xs font-semibold mb-5 sm:mb-6 hover:underline"
+          >
+            {expanded ? 'Show less' : 'Read more'}
+          </button>
+        )}
+
         <div className="flex gap-1 mb-4 sm:mb-5">
           {[...Array(5)].map((_, idx) => (
             <Star
@@ -109,10 +130,8 @@ function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[num
           ))}
         </div>
 
-        {/* Divider */}
         <div className="h-px w-full bg-gray-200 mb-4 sm:mb-5" />
 
-        {/* Author */}
         <div className="flex items-center gap-3">
           <div
             className="h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0"
@@ -200,11 +219,11 @@ export default function TestimonialsSection() {
       {isMobile ? (
   <div className="relative">
     <div
-      className="testimonial-scroll flex overflow-x-auto snap-x snap-mandatory scroll-smooth px-4 pb-5"
+      className="testimonial-scroll flex overflow-x-auto snap-x snap-proximity overscroll-x-contain px-4 pb-5"
       style={{ WebkitOverflowScrolling: 'touch' }}
     >
       {testimonials.map((testimonial) => (
-        <div key={testimonial.id} className="snap-center">
+        <div key={testimonial.id} className="snap-start">
           <TestimonialCard testimonial={testimonial} />
         </div>
       ))}
@@ -243,7 +262,7 @@ export default function TestimonialsSection() {
           />
 
           <div
-            className="flex"
+className="flex hover:[animation-play-state:paused]"
             style={{
               willChange: 'transform',
               animation: `scroll-testimonials ${duration}s linear infinite`,

@@ -232,7 +232,19 @@ const projects = [
       author : "IgniteX",
       role : "A product of IgniteX"
     }
-  }
+  },
+  {
+    title: 'Bharat CFD Solution',
+    description: 'A professional website for Bharat CFD Solution, presenting their computational fluid dynamics (CFD) simulation and engineering services with a clean, credible layout built to attract industrial and engineering clients.',
+    image: '/images/projects/bharatcfd.webp',
+    url: 'https://www.bharatcfdsolution.com/',
+    technologies: ['Next.js', 'Tailwind CSS', 'Responsive Design', 'SEO Optimized'],
+    testimonial: {
+      text: "IgniteX built a clean, professional website that presents our CFD services with clarity. It has helped us establish a strong online presence and reach the right clients.",
+      author: "Bharat CFD Solution Team",
+      role: "Founders, Bharat CFD Solution"
+    }
+  }  
 ];
 
 const stats = [

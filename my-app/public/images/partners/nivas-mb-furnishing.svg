@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="NIVAS BY MB FURNISHING Logo">
+  <defs>
+    
+    <radialGradient id="badgeGrad" cx="45%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#8A2B52" />
+      <stop offset="100%" stop-color="#6F1F40" />
+    </radialGradient>
+
+    
+    <linearGradient id="fanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F79476" />
+      <stop offset="100%" stop-color="#E47256" />
+    </linearGradient>
+
+    
+    <rect id="fanPetal" x="-4.2" y="-76" width="8.4" height="46" rx="4.2" fill="url(#fanGrad)" />
+  </defs>
+
+  
+  <circle cx="300" cy="300" r="250" fill="url(#badgeGrad)" />
+
+  
+  <circle cx="300" cy="300" r="239" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+
+  
+  <g id="fan-motif" transform="translate(300, 248)">
+    
+    <use href="#fanPetal" transform="rotate(-75)" />
+    <use href="#fanPetal" transform="rotate(-60)" />
+    <use href="#fanPetal" transform="rotate(-45)" />
+    <use href="#fanPetal" transform="rotate(-30)" />
+    <use href="#fanPetal" transform="rotate(-15)" />
+    <use href="#fanPetal" transform="rotate(0)" />
+    <use href="#fanPetal" transform="rotate(15)" />
+    <use href="#fanPetal" transform="rotate(30)" />
+    <use href="#fanPetal" transform="rotate(45)" />
+    <use href="#fanPetal" transform="rotate(60)" />
+    <use href="#fanPetal" transform="rotate(75)" />
+
+    
+    <path d="M -26 -14
+         C -18 -14, -12 -24, 0 -24
+         C 12 -24, 18 -14, 26 -14
+         C 20 -8, 11 -6, 6 -4
+         L 6 6
+         C 9 8, 12 10, 12 13
+         L -12 13
+         C -12 10, -9 8, -6 6
+         L -6 -4
+         C -11 -6, -20 -8, -26 -14 Z" fill="url(#fanGrad)" />
+  </g>
+
+  
+  <text x="300" y="328" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="78" font-weight="500" letter-spacing="3">NIVAS</text>
+
+  
+  <text x="300" y="366" text-anchor="middle" fill="#F5ECEF" font-family="&#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="2.4">BY MB FURNISHING</text>
+</svg>
