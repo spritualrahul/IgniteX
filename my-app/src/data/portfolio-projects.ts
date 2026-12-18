@@ -11,6 +11,7 @@ export interface VerifiedCaseStudy {
   solution: string;
   features: string[];
   technologies: string[];
+  outcomes: string[];
   scopeNote: string;
   verifiedQuote?: {
     text: string;
@@ -41,6 +42,11 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
       'Clear admissions and consultation enquiry calls to action',
     ],
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    outcomes: [
+      'Live production site deployed at kalamstudyhall.com with mobile-first navigation across course tracks.',
+      'Structured course filters and direct admissions enquiry flow replacing manual phone-only discovery.',
+      'Founder reports boosted online enrollments following launch.',
+    ],
     scopeNote: 'Live production website verified at kalamstudyhall.com.',
     verifiedQuote: {
       text: 'IgniteX built a stunning, modern website for Kalam Study Hall that perfectly captures our educational vision. The responsive design and smooth user experience have significantly boosted our online enrollments.',
@@ -69,6 +75,11 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
       'Supporter and enquiry pathways',
     ],
     technologies: ['Next.js', 'Tailwind CSS', 'Responsive UI'],
+    outcomes: [
+      'Live organizational website deployed at cheschennai.com with accessible typography and navigation.',
+      'Dedicated programme, gallery, and supporter pathways presenting community health initiatives clearly.',
+      'Founder & Director confirms the design helps visitors explore projects and support communities.',
+    ],
     scopeNote: 'Live production website verified at cheschennai.com.',
     verifiedQuote: {
       text: 'IgniteX understood the heart of our NGO and built a website that presents our work with dignity and clarity. The new design helps visitors understand our mission, explore our projects, and support the children and communities we serve.',
@@ -97,6 +108,10 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
       'Mobile-friendly dining navigation',
     ],
     technologies: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
+    outcomes: [
+      'Live international hospitality website deployed at bacchusrestaurant.ie.',
+      'Replaced static menu friction with mobile-friendly food and wine browsing plus reservation pathways.',
+    ],
     scopeNote: 'Live international restaurant website verified at bacchusrestaurant.ie.',
     categories: ['restaurant-website-development', 'hotel-website-development', 'website-development'],
   },
@@ -120,6 +135,10 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
       'Direct executive enquiry access',
     ],
     technologies: ['Next.js', 'Tailwind CSS', 'Framer Motion'],
+    outcomes: [
+      'Live European corporate showcase deployed at stillwater-advisory.eu.',
+      'Delivered editorial project grids and responsive layouts tailored for executive hospitality partners.',
+    ],
     scopeNote: 'Live international corporate website verified at stillwater-advisory.eu.',
     categories: ['corporate-website-development', 'hotel-website-development', 'business-website-development', 'website-development'],
   },
@@ -143,6 +162,10 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
       'Responsive mobile shopping experience',
     ],
     technologies: ['Next.js', 'Headless E-commerce', 'Tailwind CSS'],
+    outcomes: [
+      'Live retail storefront deployed at onsclothing.com with interactive collection filtering.',
+      'Streamlined mobile product browsing and checkout experience for apparel shoppers.',
+    ],
     scopeNote: 'Live e-commerce storefront verified at onsclothing.com.',
     categories: ['ecommerce-website-development', 'landing-page-development', 'website-development'],
   },
@@ -166,8 +189,44 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
       'PostgreSQL-backed application reliability',
     ],
     technologies: ['Next.js', 'FastAPI', 'PostgreSQL', 'Socket.io'],
+    outcomes: [
+      'Live full-stack school portal prototype deployed at edutrack-eight-nu.vercel.app.',
+      'Unified administrative, teacher, and parent views backed by PostgreSQL and real-time socket updates.',
+    ],
     scopeNote: 'Internal IgniteX EdTech web application verified at edutrack-eight-nu.vercel.app.',
     categories: ['web-application-development', 'school-website-development', 'college-website-development', 'university-website-development'],
+  },
+  {
+    id: 'bharat-cfd-solution',
+    title: 'Bharat CFD Solution',
+    clientOrDomain: 'bharatcfdsolution.com',
+    industry: 'Computational Fluid Dynamics & Engineering Consulting',
+    market: 'India & Industrial B2B',
+    url: 'https://www.bharatcfdsolution.com',
+    image: '/images/projects/bharatcfd.webp',
+    alt: 'Bharat CFD Solution engineering consulting website developed by IgniteX',
+    problem:
+      'An engineering simulation consultancy needed a credible online presence to explain specialized CFD services clearly and attract industrial B2B enquiries.',
+    solution:
+      'Designed and built a fast, SEO-ready corporate website presenting technical capabilities, domain applications, and direct client enquiry pathways.',
+    features: [
+      'Structured engineering service breakdown',
+      'Technical SEO metadata and clean heading hierarchy',
+      'Mobile-responsive corporate layout',
+      'Direct consultation and enquiry forms',
+    ],
+    technologies: ['Next.js', 'Tailwind CSS', 'Technical SEO'],
+    outcomes: [
+      'Live corporate website deployed at bharatcfdsolution.com for industrial and engineering buyers.',
+      'Co-founders highlight clear service presentation and strong online presence establishment.',
+    ],
+    scopeNote: 'Live engineering consulting website verified at bharatcfdsolution.com.',
+    verifiedQuote: {
+      text: 'From understanding my business requirements to translating my vision into a professional and visually appealing website, the team demonstrated excellent creativity, technical expertise, dedication, and attention to detail.',
+      author: 'Bharat CFD Solution Team',
+      role: 'Co Founders, Ankit Raj',
+    },
+    categories: ['corporate-website-development', 'business-website-development', 'website-development'],
   },
 ];
 

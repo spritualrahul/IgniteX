@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
+import { BreadcrumbListSchema, FAQSchema, ReviewSchema, ServiceSchema } from '@/components/JsonLd';
+import { VERIFIED_CLIENT_REVIEWS } from '@/data/reviews';
 import ClientPage from './client-page';
 
 export const metadata: Metadata = {
@@ -84,6 +85,14 @@ export default function Home() {
         name="Technical & Local SEO Services"
         description="Technical SEO, local search optimization, Schema.org structured data, and international organic growth for businesses across Jharkhand, India, and worldwide."
         url="https://www.ignitexsolution.com/services/seo-services"
+      />
+      <ReviewSchema
+        reviews={VERIFIED_CLIENT_REVIEWS.map((r) => ({
+          author: r.author,
+          datePublished: r.datePublished,
+          reviewBody: r.reviewBody,
+          ratingValue: r.ratingValue,
+        }))}
       />
 
       <FAQSchema

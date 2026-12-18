@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Pause, Play, Quote, Star } from 'lucide-react';
+import { Pause, Play, Quote, Star, ArrowUpRight } from 'lucide-react';
 import { useSectionMotion } from './useSectionMotion';
+import { GBP_PROFILE_URL } from '@/data/reviews';
 
 interface Testimonial {
   id: number;
@@ -206,24 +207,37 @@ export default function TestimonialsSection() {
             <p className="max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base md:text-right">
               Real feedback from founders, institutions, and hospitality teams who partnered with IgniteX to launch their digital presence.
             </p>
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? 'Resume client testimonials' : 'Pause client testimonials'}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-xs transition-colors hover:border-slate-300 hover:text-slate-950"
-            >
-              {isPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5 text-red-600" />
-                  Resume feed
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5 text-slate-500" />
-                  Pause feed
-                </>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {GBP_PROFILE_URL && (
+                <a
+                  href={GBP_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-600 transition-colors hover:bg-red-600 hover:text-white"
+                >
+                  Google Business Profile
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               )}
-            </button>
+              <button
+                type="button"
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-label={isPaused ? 'Resume client testimonials' : 'Pause client testimonials'}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-xs transition-colors hover:border-slate-300 hover:text-slate-950"
+              >
+                {isPaused ? (
+                  <>
+                    <Play className="h-3.5 w-3.5 text-red-600" />
+                    Resume feed
+                  </>
+                ) : (
+                  <>
+                    <Pause className="h-3.5 w-3.5 text-slate-500" />
+                    Pause feed
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

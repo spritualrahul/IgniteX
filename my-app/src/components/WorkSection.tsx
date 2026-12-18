@@ -429,10 +429,10 @@ export default function WorkSection() {
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                   <Link
-                    href={`/contact?type=web_dev`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50"
+                    href={project.id === 'edutrack' ? '/work/edutrack-platform' : project.id === 'reflect-journal' ? '/work' : `/work/${project.id}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-red-300 hover:text-red-600"
                   >
-                    Request Similar Build
+                    Read Case Study
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

@@ -25,7 +25,7 @@ export function OrganizationSchema() {
         name: 'IgniteX',
         alternateName: 'IgniteX Solutions',
         url: 'https://www.ignitexsolution.com',
-        logo: 'https://www.ignitexsolution.com/apple-touch-icon.png',
+        logo: 'https://www.ignitexsolution.com/icons/icon-512x512.png',
         description:
           'International website development, technical SEO, and Salesforce CRM solutions agency building custom websites, landing pages, e-commerce stores, and web applications for organizations worldwide.',
         foundingDate: '2022',
@@ -79,7 +79,7 @@ export function LocalBusinessSchema() {
         '@type': 'ProfessionalService',
         '@id': 'https://www.ignitexsolution.com/#localbusiness',
         name: 'IgniteX',
-        image: 'https://www.ignitexsolution.com/apple-touch-icon.png',
+        image: 'https://www.ignitexsolution.com/icons/icon-512x512.png',
         description:
           'Website development, technical SEO, and Salesforce CRM agency headquartered in Jamshedpur, Jharkhand, serving clients in Ranchi, Dhanbad, Chaibasa, Seraikela, across India, and internationally.',
         url: 'https://www.ignitexsolution.com',
@@ -324,7 +324,9 @@ export function ReviewSchema({
     <JsonLd
       data={{
         '@type': 'Organization',
+        '@id': 'https://www.ignitexsolution.com/#organization',
         name: 'IgniteX',
+        url: 'https://www.ignitexsolution.com',
         review: reviews.map((review) => ({
           '@type': 'Review',
           author: {

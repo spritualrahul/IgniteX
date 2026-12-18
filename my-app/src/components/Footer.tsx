@@ -10,7 +10,7 @@ const exploreLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'Industries', href: '/industries' },
-  { label: 'Our Work', href: '/#work' },
+  { label: 'Case Studies', href: '/work' },
   { label: 'Team', href: '/team' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/contact?type=web_dev' },
