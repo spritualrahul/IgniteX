@@ -50,7 +50,6 @@ export default function TeamPage() {
           { name: 'Team', url: 'https://www.ignitexsolution.com/team' },
         ]}
       />
-      <h1 className="sr-only">Meet Our Expert Team — IgniteX Digital Agency Jamshedpur</h1>
       <Navbar simpleBrand spacious />
       <TeamSection />
     </>
