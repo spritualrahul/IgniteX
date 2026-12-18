@@ -2,7 +2,6 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { Navbar } from '@/components/Navbar';
 import { CyclingHeadline } from '@/components/CyclingHeadline';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -48,7 +47,6 @@ export default function ClientPage() {
   return (
     <HomeMotion>
     <div className="relative z-10 bg-transparent">
-      <Navbar />
       <section id="home" data-gsap-section className="relative pt-20 sm:pt-28 pb-20 md:pt-40 md:pb-32 overflow-hidden">
         <div data-gsap-parallax className="pointer-events-none absolute -left-20 top-20 h-72 w-72 rounded-full bg-red-500/[0.07] blur-3xl" />
         <div data-gsap-parallax className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-orange-400/[0.07] blur-3xl" />

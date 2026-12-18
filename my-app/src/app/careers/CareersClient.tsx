@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Navbar } from '@/components/Navbar';
 
 /* ── Types ── */
 interface JobPosition {
@@ -118,7 +117,6 @@ export default function CareersClient() {
 
   return (
     <main className="min-h-screen bg-white" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-      <Navbar />
 
       {/* ───── HERO ───── */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-24 border-b border-slate-200" style={{ background: '#FAFAFA' }}>

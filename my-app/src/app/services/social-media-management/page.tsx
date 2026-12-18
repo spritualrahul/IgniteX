@@ -14,7 +14,6 @@ import {
   UserSquare2,
   UsersRound,
 } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema, ServiceSchema } from '@/components/JsonLd';
 
 type SocialTile = {
@@ -285,7 +284,6 @@ export default function SocialMediaManagementPage() {
       />
 
       <main className="min-h-screen bg-[#f8fafc] text-slate-950">
-        <Navbar />
 
         <section className="relative overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8 lg:pb-0 lg:pt-32">
           <div className="absolute inset-x-0 top-20 h-px bg-slate-200/80" />

@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { Navbar } from '@/components/Navbar';
 import TeamSection from '@/components/TeamSection';
 import { BreadcrumbListSchema } from '@/components/JsonLd';
 
@@ -50,7 +49,6 @@ export default function TeamPage() {
           { name: 'Team', url: 'https://www.ignitexsolution.com/team' },
         ]}
       />
-      <Navbar simpleBrand spacious />
       <TeamSection />
     </>
   );

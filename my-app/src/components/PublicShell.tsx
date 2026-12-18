@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import DeferredWidgets from '@/components/DeferredWidgets';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
@@ -21,6 +22,7 @@ export default function PublicShell({ children }: { children: React.ReactNode })
 
   return (
     <div className="flex flex-col min-h-screen">
+      <Navbar />
       <main className="flex-grow">
         <SiteMotion>{children}</SiteMotion>
       </main>

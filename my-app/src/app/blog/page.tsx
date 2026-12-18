@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { getAllPosts } from '@/lib/blog';
 import { BlogListClient } from '@/components/BlogListClient';
 
@@ -43,7 +42,6 @@ export default function BlogPage() {
 
   return (
     <>
-      <Navbar />
 
       <main className="min-h-screen bg-white pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

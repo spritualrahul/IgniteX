@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema } from '@/components/JsonLd';
 import { TARGET_INDUSTRIES } from '@/data/website-services';
 
@@ -21,7 +20,6 @@ export default function IndustriesPage() {
           { name: 'Industries', url: 'https://www.ignitexsolution.com/industries' },
         ]}
       />
-      <Navbar />
       <main className="min-h-screen bg-slate-50 pt-28 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">

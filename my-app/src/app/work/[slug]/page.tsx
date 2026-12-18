@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Globe, Layers, Quote } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema, ReviewSchema } from '@/components/JsonLd';
 import { VERIFIED_CASE_STUDIES } from '@/data/portfolio-projects';
 import { WEBSITE_SERVICES } from '@/data/website-services';
@@ -73,8 +72,6 @@ export default async function CaseStudyPage({
       )}
 
       <main className="min-h-screen bg-white text-slate-900">
-        <Navbar />
-
         {/* Header */}
         <section className="pt-28 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-100 bg-gradient-to-b from-slate-50/80 via-white to-white">
           <div className="max-w-6xl mx-auto">

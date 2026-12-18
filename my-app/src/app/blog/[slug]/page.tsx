@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Clock, CalendarDays, User, BookOpen } from 'lucide-react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { Navbar } from '@/components/Navbar';
 import { extractHeadings, getAllPosts, getAllSlugs, getPostBySlug, slugifyHeading } from '@/lib/blog';
 import { BlogShareAndProgress } from '@/components/BlogShareAndProgress';
 
@@ -148,7 +147,6 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      <Navbar />
 
       <main className="min-h-screen bg-white pt-32 pb-24">
         {/* Article Editorial Header */}

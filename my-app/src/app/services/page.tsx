@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
 import ServicesSection from '@/components/ServicesSection';
 import ServicesHero from './ServicesHero';
@@ -70,7 +69,6 @@ export default function ServicesPage() {
         ]}
       />
       <main className="min-h-screen bg-white">
-        <Navbar />
         <ServicesHero />
         <ServicesSection showAll={true} />
       </main>

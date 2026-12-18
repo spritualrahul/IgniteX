@@ -123,28 +123,22 @@ export function Navbar({ simpleBrand = true }: NavbarProps) {
     }
   }, [pathname]);
 
-  const scrollToSection = useCallback(
+  const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
       const isHomePage = pathname === "/";
 
-      if (href === "/") {
-        if (isHomePage) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else {
-          router.push("/");
+      if (href === "/" && isHomePage) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (href.startsWith("#") && isHomePage) {
+        e.preventDefault();
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       } else if (href.startsWith("#")) {
-        if (isHomePage) {
-          const element = document.querySelector(href);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        } else {
-          router.push(`/${href}`);
-        }
-      } else {
-        router.push(href);
+        e.preventDefault();
+        router.push(`/${href}`);
       }
       setIsOpen(false);
     },
@@ -241,7 +235,7 @@ export function Navbar({ simpleBrand = true }: NavbarProps) {
                     <Link
                       key={item.name}
                       href={item.href}
-                      onClick={(e) => scrollToSection(e, item.href)}
+                      onClick={(e) => handleNavClick(e, item.href)}
                       className={`relative py-2 text-[14px] transition-colors duration-200 cursor-pointer ${
                         active ? "font-semibold text-slate-950" : "font-medium text-slate-600 hover:text-slate-950"
                       }`}
@@ -295,7 +289,7 @@ export function Navbar({ simpleBrand = true }: NavbarProps) {
                       key={item.name}
                       href={item.href}
                       onClick={(e) => {
-                        scrollToSection(e, item.href);
+                        handleNavClick(e, item.href);
                         setIsOpen(false);
                       }}
                       className={`block rounded-lg px-3.5 py-2.5 text-sm transition-colors cursor-pointer ${

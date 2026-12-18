@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
@@ -134,7 +133,6 @@ export default function PrivacyPage() {
           { name: 'Privacy Policy', url: 'https://www.ignitexsolution.com/privacy' },
         ]}
       />
-      <Navbar />
       <main className="min-h-screen bg-slate-50 pt-32 pb-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
           <section className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm md:p-12">

@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema } from '@/components/JsonLd';
 import { VERIFIED_CASE_STUDIES } from '@/data/portfolio-projects';
 
@@ -25,8 +24,6 @@ export default function WorkDirectoryPage() {
         ]}
       />
       <main className="min-h-screen bg-white text-slate-900">
-        <Navbar />
-
         <section className="pt-28 pb-14 px-4 sm:px-6 lg:px-8 border-b border-slate-100 bg-gradient-to-b from-slate-50/80 via-white to-white">
           <div className="max-w-7xl mx-auto">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-600">

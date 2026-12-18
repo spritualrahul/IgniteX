@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   BookOpen,
 } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
 import { getCaseStudiesForService } from '@/data/portfolio-projects';
 import { getWebsiteServiceBySlug, type WebsiteServiceConfig } from '@/data/website-services';
@@ -65,7 +64,6 @@ export default function WebsiteServiceLanding({ slug }: { slug: string }) {
       <ServiceSchema name={cfg.navTitle} description={cfg.metaDescription} url={canonicalUrl} />
       <FAQSchema faqs={cfg.faqs} />
 
-      <Navbar />
 
       <main className="min-h-screen bg-white pt-28 pb-20">
         {/* Hero */}

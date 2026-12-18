@@ -1,7 +1,6 @@
 import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
-import { Navbar } from '@/components/Navbar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BreadcrumbListSchema } from '@/components/JsonLd';
 
@@ -60,7 +59,6 @@ export default function ContactPage() {
         ]}
       />
       <main className="min-h-screen" style={{ backgroundColor: 'rgb(247, 247, 247)' }}>
-        <Navbar />
         <div className="flex flex-col min-h-screen">
           <div className="flex items-center justify-center py-12 px-2 flex-1">
             <div className="w-full max-w-7xl mt-10">

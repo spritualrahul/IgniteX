@@ -8,7 +8,6 @@ const DotLottieReact = dynamic(
   () => import('@lottiefiles/dotlottie-react').then((mod) => mod.DotLottieReact),
   { ssr: false, loading: () => <div className="w-full h-full min-h-[400px] bg-slate-100 animate-pulse rounded-lg" /> }
 );
-import { Navbar } from '@/components/Navbar';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -296,7 +295,6 @@ export default function WebDevContent() {
       />
 
       <main className="min-h-screen bg-[#fcfdfd]">
-        <Navbar />
 
         {/* Hero Section */}
         <section className="pt-36 pb-20 max-w-[1400px] mx-auto overflow-hidden">

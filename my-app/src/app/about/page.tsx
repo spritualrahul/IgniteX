@@ -1,6 +1,5 @@
 import dynamic from 'next/dynamic';
 import { Metadata } from 'next';
-import { Navbar } from '@/components/Navbar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BreadcrumbListSchema } from '@/components/JsonLd';
 
@@ -57,7 +56,6 @@ export default function AboutPage() {
         ]}
       />
       <main className="min-h-screen bg-white">
-        <Navbar />
         <div className="pt-6 sm:pt-10">
           <AboutSection />
         </div>

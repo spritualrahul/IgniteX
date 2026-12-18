@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
-import { Navbar } from '@/components/Navbar';
 import { BreadcrumbListSchema, FAQSchema, ServiceSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
@@ -136,7 +135,6 @@ export default function DigitalMarketingPage() {
       <FAQSchema faqs={faqs} />
 
       <main className="min-h-screen bg-white">
-        <Navbar />
 
         {/* Hero */}
         <section className="pt-32 pb-20 px-4 md:px-8 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
