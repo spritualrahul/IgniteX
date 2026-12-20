@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
+import { getInitials } from '@/lib/utils';
 
 const DotLottieReact = dynamic(
   () => import('@lottiefiles/dotlottie-react').then((mod) => mod.DotLottieReact),
@@ -243,7 +244,19 @@ const projects = [
       author: "Bharat CFD Solution Team",
       role: "Founders, Bharat CFD Solution"
     }
-  }  
+  },
+  {
+    title: 'Nivas by MB Furnishing',
+    description: 'An editorial website for Nivas by MB Furnishing in Jamshedpur, showcasing curated home furnishings and décor collections, interactive showroom reels, brand storytelling, a journal, and direct showroom and WhatsApp enquiry pathways.',
+    image: '/images/projects/nivas.webp',
+    url: 'https://nivasbymbfurnishing.com/',
+    technologies: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Editorial UX'],
+    testimonial: {
+      text: 'IgniteX designed a clean and elegant website for Nivas by MB Furnishing. They understood our brand, delivered on time, and were quick to respond to every change we asked for. The site shows our furnishing collection beautifully. Highly recommended!',
+      author: 'Bharat Shah & Deepali Shah',
+      role: 'Owners, Nivas by MB Furnishing',
+    },
+  }
 ];
 
 const stats = [
@@ -507,7 +520,7 @@ export default function WebDevContent() {
                           className="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
                           style={{ background: 'linear-gradient(135deg, #dc2626 0%, #f97316 100%)' }}
                         >
-                          {project.testimonial.author.split(' ').map(n => n[0]).join('')}
+                          {getInitials(project.testimonial.author)}
                         </div>
                         <div>
                           <span className="text-gray-900 font-semibold text-sm">{project.testimonial.author}</span>

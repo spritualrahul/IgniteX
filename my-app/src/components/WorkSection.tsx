@@ -15,6 +15,7 @@ import {
   Quote,
 } from 'lucide-react';
 import Image from 'next/image';
+import { getInitials } from '@/lib/utils';
 import { useSectionMotion } from './useSectionMotion';
 
 type WorkCategory = 'All' | 'Websites' | 'E-commerce' | 'Education' | 'Web Apps';
@@ -142,6 +143,23 @@ const projects: PortfolioProject[] = [
     },
   },
   {
+    id: 'nivas-by-mb-furnishing',
+    title: 'Nivas by MB Furnishing',
+    domain: 'nivasbymbfurnishing.com',
+    sector: 'Home Furnishings & Décor · Jamshedpur',
+    category: 'Websites',
+    description:
+      'An editorial showcase website for Nivas by MB Furnishing, presenting curated home furnishings, collections, interactive showroom reels, a brand journal, and direct showroom visit and WhatsApp enquiry pathways.',
+    image: '/images/projects/nivas.webp',
+    url: 'https://nivasbymbfurnishing.com/',
+    technologies: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Editorial UX'],
+    testimonial: {
+      text: 'IgniteX designed a clean and elegant website for Nivas by MB Furnishing. They understood our brand, delivered on time, and were quick to respond to every change we asked for. The site shows our furnishing collection beautifully. Highly recommended!',
+      author: 'Bharat Shah & Deepali Shah',
+      role: 'Owners, Nivas by MB Furnishing',
+    },
+  },
+  {
     id: 'edutrack',
     title: 'Edutrack',
     domain: 'edutrack-eight-nu.vercel.app',
@@ -176,15 +194,6 @@ const projects: PortfolioProject[] = [
     },
   },
 ];
-
-function getInitials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 3)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('');
-}
 
 export default function WorkSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -442,7 +451,7 @@ export default function WorkSection() {
         </div>
 
         {/* Interactive Project Index Strip */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-9">
           {visibleProjects.map((item) => {
             const isSelected = item.id === project.id;
             return (

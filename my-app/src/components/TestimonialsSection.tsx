@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Pause, Play, Quote, Star, ArrowUpRight } from 'lucide-react';
 import { useSectionMotion } from './useSectionMotion';
 import { GBP_PROFILE_URL } from '@/data/reviews';
+import { getInitials } from '@/lib/utils';
 
 interface Testimonial {
   id: number;
@@ -50,9 +51,9 @@ const testimonials: Testimonial[] = [
   },
   {
     id: 8,
-    name: 'MB Furnishing',
-    role: 'Owner, Nivas by MB Furnishing',
-    projectTag: 'Nivas Furnishing',
+    name: 'Bharat Shah & Deepali Shah',
+    role: 'Owners, Nivas by MB Furnishing',
+    projectTag: 'nivasbymbfurnishing.com',
     logo: '/images/partners/nivas-mb-furnishing.svg',
     content:
       'IgniteX designed a clean and elegant website for Nivas by MB Furnishing. They understood our brand, delivered on time, and were quick to respond to every change we asked for. The site shows our furnishing collection beautifully. Highly recommended!',
@@ -86,15 +87,6 @@ const testimonials: Testimonial[] = [
     rating: 5,
   },
 ];
-
-function getInitials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 3)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('');
-}
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   const [expanded, setExpanded] = useState(false);

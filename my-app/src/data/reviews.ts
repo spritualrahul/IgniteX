@@ -51,9 +51,9 @@ export const VERIFIED_CLIENT_REVIEWS: VerifiedClientReview[] = [
   },
   {
     id: 8,
-    author: 'MB Furnishing',
-    role: 'Owner, Nivas by MB Furnishing',
-    projectTag: 'Nivas Furnishing',
+    author: 'Bharat Shah & Deepali Shah',
+    role: 'Owners, Nivas by MB Furnishing',
+    projectTag: 'nivasbymbfurnishing.com',
     logo: '/images/partners/nivas-mb-furnishing.svg',
     ratingValue: 5,
     datePublished: '2025-09-18',

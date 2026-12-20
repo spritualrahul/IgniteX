@@ -228,6 +228,39 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
     },
     categories: ['corporate-website-development', 'business-website-development', 'website-development'],
   },
+  {
+    id: 'nivas-by-mb-furnishing',
+    title: 'Nivas by MB Furnishing',
+    clientOrDomain: 'nivasbymbfurnishing.com',
+    industry: 'Home Furnishings & Décor Retail',
+    market: 'Jamshedpur, India',
+    url: 'https://nivasbymbfurnishing.com',
+    image: '/images/projects/nivas.webp',
+    alt: 'Nivas by MB Furnishing home furnishings and décor website developed by IgniteX',
+    problem:
+      'A home furnishings and décor showroom needed an editorial digital presence to present curated collections, showcase showroom reels, and connect shoppers directly for visits and WhatsApp enquiries.',
+    solution:
+      'Designed and built an editorial brand website featuring full-bleed collection storytelling, an interactive showroom reels gallery, a brand journal, and direct showroom and WhatsApp pathways.',
+    features: [
+      'Editorial hero and curated home furnishings collection showcase',
+      'Interactive showroom reels gallery (@nivas.mbfurnishing)',
+      'Our Story, Journal, and showroom visit pathways',
+      'Direct WhatsApp enquiry integration and responsive layout',
+    ],
+    technologies: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Editorial UX'],
+    outcomes: [
+      'Live production website deployed at nivasbymbfurnishing.com showcasing home furnishings and décor collections.',
+      'Integrated interactive Reels showcase plus direct WhatsApp and showroom visit pathways for local shoppers.',
+      'Owners Bharat Shah and Deepali Shah highlight timely delivery, responsive revisions, and collection presentation.',
+    ],
+    scopeNote: 'Live home furnishings & décor website verified at nivasbymbfurnishing.com.',
+    verifiedQuote: {
+      text: 'IgniteX designed a clean and elegant website for Nivas by MB Furnishing. They understood our brand, delivered on time, and were quick to respond to every change we asked for. The site shows our furnishing collection beautifully. Highly recommended!',
+      author: 'Bharat Shah & Deepali Shah',
+      role: 'Owners, Nivas by MB Furnishing',
+    },
+    categories: ['business-website-development', 'website-development', 'landing-page-development'],
+  },
 ];
 
 export function getCaseStudiesForService(slug: string, limit = 3): VerifiedCaseStudy[] {
