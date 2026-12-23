@@ -7,7 +7,8 @@
 export const siteUrl = 'https://www.ignitexsolution.com';
 export const siteName = 'IgniteX';
 export const defaultTitle = 'IgniteX - Top Website Development & Digital Marketing Agency in Jamshedpur';
-export const defaultDescription = 'IgniteX is a premium digital agency in Jamshedpur specializing in web development, SEO, digital marketing, UI/UX design, and e-commerce solutions. 50+ projects delivered with 80% average ROI.';
+export const defaultDescription =
+  'IgniteX is a premium digital agency in Jamshedpur specializing in web development, SEO, digital marketing, UI/UX design, and e-commerce solutions.';
 
 export const defaultKeywords = [
   'website development agency Jamshedpur',
@@ -27,7 +28,8 @@ export const defaultKeywords = [
 ];
 
 export const socialLinks = {
-  instagram: 'https://www.instagram.com/ignitex_solutions?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
+  instagram:
+    'https://www.instagram.com/ignitex_solutions?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
   linkedin: 'https://www.linkedin.com/in/ignitex-solution-89324b389',
 };
 

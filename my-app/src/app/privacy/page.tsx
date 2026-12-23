@@ -3,7 +3,8 @@ import { BreadcrumbListSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy and DPDP Notice - IgniteX Digital Agency',
-  description: 'DPDP-ready Privacy Policy for IgniteX covering consent, cookies, analytics, data principal rights, grievance redressal, retention, security, and third-party processors.',
+  description:
+    'DPDP-ready Privacy Policy for IgniteX covering consent, cookies, analytics, data principal rights, grievance redressal, retention, security, and third-party processors.',
   keywords: [
     'IgniteX privacy policy',
     'DPDP privacy notice',
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Privacy Policy and DPDP Notice | IgniteX',
-    description: 'How IgniteX collects, uses, protects, retains, and deletes personal data under India DPDP requirements.',
+    description:
+      'How IgniteX collects, uses, protects, retains, and deletes personal data under India DPDP requirements.',
     url: 'https://www.ignitexsolution.com/privacy',
     siteName: 'IgniteX',
     images: [
@@ -133,25 +135,27 @@ export default function PrivacyPage() {
           { name: 'Privacy Policy', url: 'https://www.ignitexsolution.com/privacy' },
         ]}
       />
-      <main className="min-h-screen bg-slate-50 pt-32 pb-20">
+      <main className="legal inner">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <section className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm md:p-12">
-            <span className="inline-flex rounded-md bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-600">
-              DPDP-ready notice
-            </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-950 md:text-5xl">
-              Privacy Policy
-            </h1>
+          <section className="">
+            <h1 className="display">Privacy Policy</h1>
             <p className="mt-5 text-base leading-8 text-slate-600 md:text-lg">
-              This notice explains how IgniteX collects, uses, shares, protects, and deletes personal data. It is designed around India&apos;s Digital Personal Data Protection Act, 2023 and Digital Personal Data Protection Rules, 2025, while also supporting practical privacy expectations for customers outside India.
+              This notice explains how IgniteX collects, uses, shares, protects, and deletes personal
+              data. It is designed around India&apos;s Digital Personal Data Protection Act, 2023 and
+              Digital Personal Data Protection Rules, 2025, while also supporting practical privacy
+              expectations for customers outside India.
             </p>
             <div className="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-2">
-              <p><strong className="text-slate-900">Last updated:</strong> August 13, 2026</p>
-              <p><strong className="text-slate-900">Privacy contact:</strong> contact@ignitexsolution.com</p>
+              <p>
+                <strong className="text-slate-900">Last updated:</strong> August 13, 2026
+              </p>
+              <p>
+                <strong className="text-slate-900">Privacy contact:</strong> contact@ignitexsolution.com
+              </p>
             </div>
           </section>
 
-          <article className="mt-8 rounded-lg border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+          <article className="mt-8 ">
             <div className="prose prose-slate max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-red-600 hover:prose-a:text-red-700">
               {policySections.map((section) => (
                 <section key={section.title}>
@@ -166,9 +170,18 @@ export default function PrivacyPage() {
 
               <h2>Contact us</h2>
               <ul>
-                <li>Email: <a href="mailto:contact@ignitexsolution.com">contact@ignitexsolution.com</a></li>
-                <li>Phone: <a href="tel:+918935860306">+91-8935860306</a></li>
-                <li>Contact page: <a href="https://www.ignitexsolution.com/contact">https://www.ignitexsolution.com/contact</a></li>
+                <li>
+                  Email: <a href="mailto:contact@ignitexsolution.com">contact@ignitexsolution.com</a>
+                </li>
+                <li>
+                  Phone: <a href="tel:+918935860306">+91-8935860306</a>
+                </li>
+                <li>
+                  Contact page:{' '}
+                  <a href="https://www.ignitexsolution.com/contact">
+                    https://www.ignitexsolution.com/contact
+                  </a>
+                </li>
                 <li>Location: Jamshedpur, Jharkhand, India</li>
               </ul>
             </div>

@@ -1,37 +1,16 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins, Oswald, Nunito } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
+import './studio.css';
 import { GTMProvider, GTMNoScript } from '@/components/GTMProvider';
 import { OrganizationSchema, WebSiteSchema, LocalBusinessSchema } from '@/components/JsonLd';
 import PublicShell from '@/components/PublicShell';
 
-
-// Configure fonts
-const inter = Inter({ 
-  subsets: ['latin'],
+const sans = localFont({
+  src: './fonts/manrope-latin-wght-normal.woff2',
+  weight: '200 800',
+  display: 'swap',
   variable: '--font-inter',
-  display: 'swap',
-});
-
-const poppins = Poppins({
-  weight: ['600', '700'],
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
-});
-
-const oswald = Oswald({
-  weight: ['400', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-oswald',
-  display: 'swap',
-});
-
-const nunito = Nunito({
-  weight: ['400', '500', '600', '700', '800'],
-  subsets: ['latin'],
-  variable: '--font-nunito',
-  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -105,11 +84,7 @@ export const metadata: Metadata = {
   category: 'technology',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -121,16 +96,16 @@ export default function RootLayout({
         <link rel="icon" href="/icons/icon-192x192.png" type="image/png" sizes="192x192" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#dc2626" />
+        <meta name="theme-color" content="#fafaf8" />
         <meta name="msapplication-TileColor" content="#ffffff" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
-        
+
         {/* Structured Data - JSON-LD */}
         <OrganizationSchema />
         <WebSiteSchema />
         <LocalBusinessSchema />
       </head>
-      <body className={`${inter.variable} ${poppins.variable} ${oswald.variable} ${nunito.variable} font-sans antialiased text-gray-900 bg-white`}>
+      <body className={sans.variable} id="top">
         <GTMNoScript />
         <PublicShell>{children}</PublicShell>
       </body>

@@ -22,13 +22,13 @@ export function OrganizationSchema() {
       data={{
         '@type': 'Organization',
         '@id': 'https://www.ignitexsolution.com/#organization',
-        name: 'IgniteX',
-        alternateName: 'IgniteX Solutions',
+        name: 'IgniteX Solution',
+        alternateName: 'IgniteX',
         url: 'https://www.ignitexsolution.com',
         logo: 'https://www.ignitexsolution.com/icons/icon-512x512.png',
         description:
           'International website development, technical SEO, and Salesforce CRM solutions agency building custom websites, landing pages, e-commerce stores, and web applications for organizations worldwide.',
-        foundingDate: '2022',
+
         knowsAbout: [
           'Custom Website Development',
           'Next.js & React Web Applications',
@@ -78,7 +78,7 @@ export function LocalBusinessSchema() {
       data={{
         '@type': 'ProfessionalService',
         '@id': 'https://www.ignitexsolution.com/#localbusiness',
-        name: 'IgniteX',
+        name: 'IgniteX Solution',
         image: 'https://www.ignitexsolution.com/icons/icon-512x512.png',
         description:
           'Website development, technical SEO, and Salesforce CRM agency headquartered in Jamshedpur, Jharkhand, serving clients in Ranchi, Dhanbad, Chaibasa, Seraikela, across India, and internationally.',
@@ -108,26 +108,6 @@ export function LocalBusinessSchema() {
           postalCode: '831001',
           addressCountry: 'IN',
         },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 22.8046,
-          longitude: 86.2029,
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '09:00',
-            closes: '18:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: 'Saturday',
-            opens: '10:00',
-            closes: '16:00',
-          },
-        ],
-        priceRange: '$$',
         sameAs: [
           'https://www.ignitexsolution.com/#organization',
           'https://www.instagram.com/ignitex_solutions',
@@ -170,17 +150,13 @@ export function ServiceSchema({
         serviceType: name,
         provider: {
           '@type': 'Organization',
-          name: 'IgniteX',
+          name: 'IgniteX Solution',
           url: 'https://www.ignitexsolution.com',
         },
         areaServed: ['Worldwide', 'India', 'United States', 'United Kingdom', 'United Arab Emirates', 'Canada', 'Australia', 'Singapore'],
         description,
         url,
-        offers: {
-          '@type': 'Offer',
-          availability: 'https://schema.org/InStock',
-          priceRange: '$$',
-        },
+
       }}
     />
   );
@@ -297,7 +273,7 @@ export function AggregateRatingSchema({
     <JsonLd
       data={{
         '@type': 'Organization',
-        name: 'IgniteX',
+        name: 'IgniteX Solution',
         aggregateRating: {
           '@type': 'AggregateRating',
           ratingValue,
@@ -325,7 +301,7 @@ export function ReviewSchema({
       data={{
         '@type': 'Organization',
         '@id': 'https://www.ignitexsolution.com/#organization',
-        name: 'IgniteX',
+        name: 'IgniteX Solution',
         url: 'https://www.ignitexsolution.com',
         review: reviews.map((review) => ({
           '@type': 'Review',

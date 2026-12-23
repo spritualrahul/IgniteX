@@ -91,7 +91,7 @@ function formatTime12(time24: string): string {
 }
 
 // ── Component ──────────────────────────────────────────────────────────
-const MeetingBooking: React.FC = () => {
+const MeetingBooking = ({initialService}:{initialService?:string}) => {
   const [step, setStep] = useState(0);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -107,7 +107,7 @@ const MeetingBooking: React.FC = () => {
     name: '',
     email: '',
     phone: '',
-    service: SERVICES[SERVICES.length - 1],
+    service: initialService || SERVICES[SERVICES.length - 1],
     message: '',
   });
 
@@ -174,6 +174,7 @@ const MeetingBooking: React.FC = () => {
         date: data.date,
         time: data.time,
       });
+      if(localStorage.getItem('ignitex_cookie_consent')==='accepted') window.dataLayer?.push({event:'meeting_booked',service:form.service})
       setStep(3);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to book meeting');
@@ -276,7 +277,7 @@ const MeetingBooking: React.FC = () => {
         {/* Month navigation */}
         <div className="flex items-center justify-between mb-4 px-1">
           <button
-            onClick={goToPrevMonth}
+            aria-label="Previous month" onClick={goToPrevMonth}
             disabled={!canGoPrev}
             className={`p-2 rounded-lg transition-colors ${
               canGoPrev
@@ -288,7 +289,7 @@ const MeetingBooking: React.FC = () => {
           </button>
           <h3 className="text-lg font-semibold text-gray-900">{monthName}</h3>
           <button
-            onClick={goToNextMonth}
+            aria-label="Next month" onClick={goToNextMonth}
             className="p-2 rounded-lg hover:bg-gray-100 text-gray-700 transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
@@ -460,7 +461,7 @@ const MeetingBooking: React.FC = () => {
             type="text"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="Full Name *"
+            aria-label="Full Name *" placeholder="Full Name *"
             required
             className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition-all"
           />
@@ -473,7 +474,7 @@ const MeetingBooking: React.FC = () => {
             type="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="Email Address *"
+            aria-label="Email Address *" placeholder="Email Address *"
             required
             className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition-all"
           />
@@ -486,7 +487,7 @@ const MeetingBooking: React.FC = () => {
             type="tel"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="Phone Number"
+            aria-label="Phone Number" placeholder="Phone Number"
             className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition-all"
           />
         </div>
@@ -495,11 +496,11 @@ const MeetingBooking: React.FC = () => {
         <div className="relative">
           <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <select
-            value={form.service}
+            aria-label="Service" value={form.service}
             onChange={(e) => setForm({ ...form, service: e.target.value })}
             className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition-all appearance-none"
           >
-            {SERVICES.map((s) => (
+            {[...new Set(initialService?[initialService,...SERVICES]:SERVICES)].map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>
@@ -513,7 +514,7 @@ const MeetingBooking: React.FC = () => {
           <textarea
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
-            placeholder="Tell us about your project (optional)"
+            aria-label="Tell us about your project (optional)" placeholder="Tell us about your project (optional)"
             rows={3}
             className="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition-all resize-none"
           />
@@ -567,7 +568,7 @@ const MeetingBooking: React.FC = () => {
       <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
         <CheckCircle2 className="w-8 h-8 text-green-600" />
       </div>
-      <h3 className="text-xl font-bold text-gray-900 mb-2">Meeting Scheduled! 🎉</h3>
+      <h3 className="text-xl font-bold text-gray-900 mb-2">Meeting scheduled</h3>
       <p className="text-gray-500 text-sm mb-6">
         A confirmation has been sent to your email with the meeting details.
       </p>
@@ -660,7 +661,7 @@ const MeetingBooking: React.FC = () => {
               </div>
               {i < 2 && (
                 <div
-                  className={`w-12 sm:w-20 h-0.5 mx-2 transition-all duration-300 ${
+                  className={`w-7 sm:w-10 h-0.5 mx-1 transition-all duration-300 ${
                     i < step ? 'bg-red-600' : 'bg-gray-200'
                   }`}
                 />

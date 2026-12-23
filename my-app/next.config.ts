@@ -28,7 +28,7 @@ const nextConfig = {
   // i18n configuration has been removed for App Router compatibility
   // Use Next.js built-in i18n routing instead
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion', 'react-icons'],
+    optimizePackageImports: ['lucide-react', 'framer-motion'],
     optimizeCss: true,
     scrollRestoration: true,
   },
@@ -91,10 +91,11 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
-      // Canonical service slug consolidation
+      ...['/team', '/our-story'].map((source) => ({ source, destination: '/about', permanent: true })),
+      { source: '/services/web-development', destination: '/website-development', permanent: true },
       {
         source: '/services/website-development',
-        destination: '/services/web-development',
+        destination: '/website-development',
         permanent: true,
       },
       {

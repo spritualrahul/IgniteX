@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { services } from '@/data/pricing';
 import { getAllPosts } from '@/lib/blog';
 import { WEBSITE_SERVICES } from '@/data/website-services';
 import { VERIFIED_CASE_STUDIES } from '@/data/portfolio-projects';
@@ -14,11 +15,14 @@ const corePages = [
   { path: '/blog', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/careers', priority: 0.75, changeFreq: 'weekly' as const },
   { path: '/contact', priority: 0.85, changeFreq: 'monthly' as const },
-  { path: '/team', priority: 0.7, changeFreq: 'monthly' as const },
+  { path: '/pricing', priority: 0.9, changeFreq: 'monthly' as const },
+  ...['/privacy', '/terms'].map((path) => ({ path, priority: 0.3, changeFreq: 'yearly' as const })),
 ];
 
 const legacySupportingServicePages = [
-  { path: '/services/web-development', priority: 0.85, changeFreq: 'weekly' as const },
+  ...services
+    .filter((s) => s.href.startsWith('/services/') && !['google', 'localSeo', 'social'].includes(s.id))
+    .map((s) => ({ path: s.href, priority: 0.8, changeFreq: 'weekly' as const })),
   { path: '/services/seo-services', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/services/digital-marketing', priority: 0.8, changeFreq: 'weekly' as const },
   { path: '/services/social-media-management', priority: 0.8, changeFreq: 'weekly' as const },
@@ -62,11 +66,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [
-    ...coreRoutes,
-    ...websiteServiceRoutes,
-    ...caseStudyRoutes,
-    ...supportingRoutes,
-    ...blogPosts,
-  ];
+  return [...coreRoutes, ...websiteServiceRoutes, ...caseStudyRoutes, ...supportingRoutes, ...blogPosts];
 }

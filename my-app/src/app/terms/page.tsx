@@ -3,7 +3,8 @@ import { BreadcrumbListSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Terms of Service - IgniteX',
-  description: 'Terms of Service for IgniteX website and digital services, including acceptable use, proposals, payments, intellectual property, privacy, and liability terms.',
+  description:
+    'Terms of Service for IgniteX website and digital services, including acceptable use, proposals, payments, intellectual property, privacy, and liability terms.',
   alternates: {
     canonical: 'https://www.ignitexsolution.com/terms',
   },
@@ -99,15 +100,10 @@ export default function TermsPage() {
           { name: 'Terms of Service', url: 'https://www.ignitexsolution.com/terms' },
         ]}
       />
-      <main className="min-h-screen bg-slate-50 pt-32 pb-20">
+      <main className="legal inner">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <section className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm md:p-12">
-            <span className="inline-flex rounded-md bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-600">
-              Legal terms
-            </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-950 md:text-5xl">
-              Terms of Service
-            </h1>
+          <section className="">
+            <h1 className="display">Terms of Service</h1>
             <p className="mt-5 text-base leading-8 text-slate-600 md:text-lg">
               These terms explain the rules for using the IgniteX website and requesting our services.
             </p>
@@ -116,7 +112,7 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <article className="mt-8 rounded-lg border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+          <article className="mt-8 ">
             <div className="prose prose-slate max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-red-600 hover:prose-a:text-red-700">
               {termsSections.map((section) => (
                 <section key={section.title}>
@@ -131,7 +127,8 @@ export default function TermsPage() {
 
               <h2>Contact</h2>
               <p>
-                For questions about these terms, contact <a href="mailto:contact@ignitexsolution.com">contact@ignitexsolution.com</a>.
+                For questions about these terms, contact{' '}
+                <a href="mailto:contact@ignitexsolution.com">contact@ignitexsolution.com</a>.
               </p>
             </div>
           </article>

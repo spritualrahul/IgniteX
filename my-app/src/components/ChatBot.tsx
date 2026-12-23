@@ -268,14 +268,14 @@ export default function ChatBot() {
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-50">
+    <div className="fixed bottom-4 right-4 z-50">
       <AnimatePresence>
         {isOpen ? (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="w-80 h-[500px] bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden"
+            className="w-80 max-w-[calc(100vw-32px)] h-[min(500px,85dvh)] bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden"
           >
             <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 flex justify-between items-center">
               <h2 className="font-semibold text-lg">AI Assistant</h2>
@@ -348,7 +348,7 @@ export default function ChatBot() {
                               type="submit"
                               disabled={isSubmitting || !callbackConsent}
                               className={`px-4 py-2 text-sm font-medium text-white rounded-lg ${
-                                isSubmitting || !callbackConsent ? 'bg-gray-400' : 'bg-blue-500 hover:bg-blue-600'
+                                isSubmitting || !callbackConsent ? 'bg-gray-400' : 'bg-neutral-900 hover:bg-neutral-700'
                               } transition-colors`}
                             >
                               {isSubmitting ? 'Sending...' : 'Submit'}
@@ -394,7 +394,7 @@ export default function ChatBot() {
                               };
                               setMessages(prev => [...prev, botMessage]);
                             }}
-                            className="flex-1 px-4 py-2 text-sm font-medium text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors"
+                            className="flex-1 px-4 py-2 text-sm font-medium text-white bg-neutral-900 rounded-lg hover:bg-neutral-700 transition-colors"
                           >
                             Yes, show services
                           </button>
@@ -426,7 +426,7 @@ export default function ChatBot() {
                       <div
                         className={`max-w-[80%] p-3 rounded-lg ${
                           message.sender === 'user'
-                            ? 'bg-blue-500 text-white rounded-br-none'
+                            ? 'bg-neutral-900 text-white rounded-br-none'
                             : 'bg-gray-100 text-gray-900 rounded-bl-none'
                         }`}
                       >
@@ -450,7 +450,7 @@ export default function ChatBot() {
                 />
                 <button
                   type="submit"
-                  className="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-colors"
+                  className="p-2 bg-neutral-900 text-white rounded-full hover:bg-neutral-700 transition-colors"
                   aria-label="Send message"
                 >
                   <Send size={20} />
@@ -463,7 +463,7 @@ export default function ChatBot() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsOpen(true)}
-            className="p-4 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition-colors"
+            className="p-4 bg-neutral-900 text-white rounded-full shadow-lg hover:bg-neutral-700 transition-colors"
             aria-label="Open chat"
           >
             <MessageSquare size={24} />

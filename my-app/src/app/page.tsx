@@ -1,133 +1,142 @@
-import { Metadata } from 'next';
-import { BreadcrumbListSchema, FAQSchema, ReviewSchema, ServiceSchema } from '@/components/JsonLd';
-import { VERIFIED_CLIENT_REVIEWS } from '@/data/reviews';
-import ClientPage from './client-page';
-
-export const metadata: Metadata = {
-  title: {
-    absolute: 'IgniteX | Website Development, E-commerce & Landing Page Agency',
-  },
-  description:
-    'IgniteX builds professional business websites, landing pages, e-commerce stores and custom web solutions for businesses, schools, restaurants and brands worldwide.',
-  keywords: [
-    'website development agency',
-    'custom website development company',
-    'ecommerce website development',
-    'landing page development',
-    'Salesforce development agency India',
-    'technical SEO services India',
-    'website developer Jamshedpur Ranchi Dhanbad Chaibasa Seraikela',
-    'international website development agency',
-  ],
-  alternates: {
-    canonical: 'https://www.ignitexsolution.com',
-  },
-  openGraph: {
-    title: 'IgniteX | Website Development, E-commerce & Landing Page Agency',
-    description:
-      'Websites That Build Trust. Digital Experiences That Drive Growth. High-performing websites, landing pages, e-commerce stores, and web applications worldwide.',
-    url: 'https://www.ignitexsolution.com',
-    siteName: 'IgniteX',
-    images: [
-      {
-        url: '/images/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'IgniteX — Website Development & Digital Solutions Agency',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'IgniteX | Website Development, E-commerce & Landing Page Agency',
-    description:
-      'Websites That Build Trust. Digital Experiences That Drive Growth. Serving businesses, institutions, and brands worldwide.',
-    images: ['/images/twitter-image.jpg'],
-    creator: '@ignitex',
-  },
-};
-
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import Hero from '@/components/studio/Hero';
+import { Reviews } from '@/components/studio/Interactive';
+import { SectionTitle, meta, Faq } from '@/components/studio/Editorial';
+import { VERIFIED_CASE_STUDIES as projects } from '@/data/portfolio-projects';
+import { getAllPosts } from '@/lib/blog';
+import { ArticleList } from '@/components/BlogListClient';
+import { Brands, Portfolio } from '@/components/studio/Gallery';
+import Capabilities from '@/components/studio/Capabilities';
+import Workspace from '@/components/studio/Workspace';
+import StudioProcess from '@/components/studio/StudioProcess';
+import './landing.css';
+export const metadata = meta(
+  '/',
+  'Website Development & Digital Marketing Agency in Jamshedpur',
+  'IgniteX Solution designs websites, builds business software and manages SEO and digital marketing in Jamshedpur, Jharkhand, across India and overseas.',
+);
 export default function Home() {
+  const featured = [
+    'ons-clothing',
+    'nivas-by-mb-furnishing',
+    'stillwater-advisory',
+    'bharat-cfd-solution',
+    'ches-chennai',
+    'kalam-study-hall',
+    'bacchus-restaurant',
+  ].map((slug) => {
+    const { title, id, alt, image, clientOrDomain, industry } = projects.find((p) => p.id === slug)!;
+    return { title, id, alt, image, clientOrDomain, industry };
+  });
+  const [store, nivas, stillwater, bharat, ches, kalam, bacchus] = featured;
+  const posts = getAllPosts();
+  const picks = [
+    'business-website-vs-landing-page',
+    'build-brand-online-india',
+    'social-media-marketing-strategy-jamshedpur',
+  ].map((slug, i) => ({
+    ...posts.find((post) => post.slug === slug)!,
+    coverImage: '/studio/' + ['sketch', 'print', 'camera'][i] + '.webp',
+    coverAlt: '',
+  }));
   return (
-    <>
-      <BreadcrumbListSchema
-        items={[{ name: 'Home', url: 'https://www.ignitexsolution.com' }]}
-      />
-
-      <ServiceSchema
-        name="Custom Website Development"
-        description="High-performing business, corporate, school, restaurant, gym, real estate, and healthcare websites engineered with modern Next.js and SEO foundations."
-        url="https://www.ignitexsolution.com/website-development"
-      />
-      <ServiceSchema
-        name="E-commerce Website Development"
-        description="Custom online stores featuring product catalogues, filtering, cart, checkout, payment gateway integration, and store dashboards."
-        url="https://www.ignitexsolution.com/ecommerce-website-development"
-      />
-      <ServiceSchema
-        name="Landing Page Development"
-        description="Conversion-focused campaign landing pages engineered for speed, clear calls to action, and measurable lead generation."
-        url="https://www.ignitexsolution.com/landing-page-development"
-      />
-      <ServiceSchema
-        name="Custom Web Application Development"
-        description="Scalable web applications, client portals, CRM systems, and AI-assisted business tools built with React, Next.js, and PostgreSQL."
-        url="https://www.ignitexsolution.com/web-application-development"
-      />
-      <ServiceSchema
-        name="Salesforce Development & CRM Integration"
-        description="Salesforce Sales & Service Cloud setup, Lightning Web Components, Apex automation, and website-to-Salesforce API integrations."
-        url="https://www.ignitexsolution.com/salesforce-development"
-      />
-      <ServiceSchema
-        name="Technical & Local SEO Services"
-        description="Technical SEO, local search optimization, Schema.org structured data, and international organic growth for businesses across Jharkhand, India, and worldwide."
-        url="https://www.ignitexsolution.com/services/seo-services"
-      />
-      <ReviewSchema
-        reviews={VERIFIED_CLIENT_REVIEWS.map((r) => ({
-          author: r.author,
-          datePublished: r.datePublished,
-          reviewBody: r.reviewBody,
-          ratingValue: r.ratingValue,
-        }))}
-      />
-
-      <FAQSchema
-        faqs={[
-          {
-            question: 'What is IgniteX’s primary focus?',
-            answer:
-              'IgniteX is a website development and digital solutions agency. We design and engineer custom business websites, high-converting landing pages, e-commerce stores, industry portals, and custom web applications, supported by technical SEO and digital growth services.',
-          },
-          {
-            question: 'Do you serve clients outside Jamshedpur and India?',
-            answer:
-              'Yes. Headquartered in Jamshedpur, Jharkhand (India), we deliver website development projects across major Indian cities (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata) and internationally for clients in Europe, the USA, UK, UAE, Canada, Australia, and Singapore.',
-          },
-          {
-            question: 'How long does it take to build a custom website?',
-            answer:
-              'A focused landing page typically takes 1–2 weeks, business and institutional websites take 3–6 weeks, and custom e-commerce stores or web applications take 6–12 weeks depending on integrations and content readiness.',
-          },
-          {
-            question: 'Which industries do you specialize in?',
-            answer:
-              'We build purpose-built websites for schools, colleges, universities, coaching institutes, restaurants, gyms, hospitals and clinics, real estate builders, hotels, fashion and retail brands, startups, and B2B consulting firms.',
-          },
-          {
-            question: 'Are your websites mobile-friendly and SEO-ready?',
-            answer:
-              'Yes. Every website is built mobile-first with clean heading structure, metadata, canonical URLs, XML sitemaps, Schema.org structured data, fast image delivery, and accessibility best practices.',
-          },
-        ]}
-      />
-
-      <main className="min-h-screen bg-white relative overflow-hidden">
-        <ClientPage />
-      </main>
-    </>
+    <main className="landing">
+      <Hero slides={[store, nivas, stillwater, bharat]} />
+      <Brands />
+      <section className="ix-intro">
+        <div className="wrap space split who">
+          <h2 className="label">
+            <i /> Who we are
+          </h2>
+          <div>
+            <p className="statement">
+              {[
+                'We’re a digital agency in Jamshedpur, India. We design',
+                'websites',
+                'that help people find you and build',
+                'software',
+                'that makes their next step easier.',
+              ].map((phrase, index) =>
+                phrase.split(' ').map((word, i) => (
+                  <span key={index + '-' + i} data-accent={index % 2 === 1}>
+                    {word}{' '}
+                  </span>
+                )),
+              )}
+            </p>
+            <Link className="line" href="/about">
+              About IgniteX <ArrowUpRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="wrap space ix-work">
+        <SectionTitle href="/work" label="View all work">
+          Selected <em>work.</em>
+        </SectionTitle>
+        <Portfolio items={[nivas, bharat, ches, kalam, bacchus, store, stillwater]} />
+      </section>
+      <section className="wrap space rule">
+        <SectionTitle href="/services" label="All services">
+          What we <em>do.</em>
+        </SectionTitle>
+        <Capabilities />
+      </section>
+      <Workspace />
+      <StudioProcess />
+      <Reviews />
+      <section className="wrap space">
+        <SectionTitle href="/blog" label="All articles">
+          Studio <em>insights.</em>
+        </SectionTitle>
+        <ArticleList posts={picks} />
+      </section>
+      <div className="wrap">
+        <Faq
+          items={[
+            {
+              question: 'Can we work together remotely?',
+              answer:
+                'Yes. Our team is based in Jamshedpur, Jharkhand. We work with clients across India and overseas through video calls and shared previews.',
+            },
+            {
+              question: 'What should I send for a quote?',
+              answer:
+                'Tell us what you sell, who the project is for and what visitors should be able to do. A budget, deadline and example sites help us narrow the scope.',
+            },
+            {
+              question: 'Can you help after launch?',
+              answer:
+                'Yes. You can choose hosting and maintenance separately, or ask for help with SEO, social media or advertising.',
+            },
+          ]}
+        />
+      </div>
+      <section className="ix-flight">
+        <Image fill src="/studio/flight.webp" sizes="100vw" alt="" />
+        <div className="wrap">
+          <h2 className="display">
+            Have a project
+            <br />
+            <em>in mind?</em>
+          </h2>
+          <div className="actions">
+            <Link href="/contact" className="action light">
+              Start a project <ArrowUpRight />
+            </Link>
+            <Link href="/pricing" className="line">
+              Explore pricing <ArrowUpRight />
+            </Link>
+          </div>
+          <div className="ix-contact">
+            <a href="https://wa.me/918935860306">WhatsApp</a>
+            <Link href="/contact?tab=meeting">Schedule a call</Link>
+            <a href="mailto:contact@ignitexsolution.com">Email us</a>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

@@ -3,17 +3,17 @@
 import { usePathname } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import DeferredWidgets from '@/components/DeferredWidgets';
+import { MotionConfig } from 'framer-motion';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import ConsentControlledSpeedInsights from '@/components/ConsentControlledSpeedInsights';
-import { SiteMotion } from '@/components/SiteMotion';
+import Effects from './studio/Effects';
 
 const CRM_PREFIXES = ['/dashboard', '/login', '/reset-password', '/setup'];
 
 export default function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isCrmRoute = CRM_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
   if (isCrmRoute) {
@@ -21,15 +21,23 @@ export default function PublicShell({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-grow">
-        <SiteMotion>{children}</SiteMotion>
-      </main>
-      <Footer />
-      <DeferredWidgets />
-      <CookieConsentBanner />
-      <ConsentControlledSpeedInsights />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="studio">
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <Navbar />
+        <div id="content" tabIndex={-1}>
+          {children}
+        </div>
+        <Footer />
+        <Effects />
+        <CookieConsentBanner />
+        <noscript>
+          <style>{'.consent,.menu,.controls{display:none}'}</style>
+        </noscript>
+        <ConsentControlledSpeedInsights />
+      </div>
+    </MotionConfig>
   );
 }

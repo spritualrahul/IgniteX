@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/_next/', '/private/', '/dashboard/', '/login', '/reset-password', '/setup'],
+      disallow: ['/api/', '/private/', '/dashboard/', '/login', '/reset-password', '/setup'],
     },
     sitemap: 'https://www.ignitexsolution.com/sitemap.xml',
     host: 'https://www.ignitexsolution.com',
