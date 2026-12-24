@@ -1,45 +1,30 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useState } from 'react';
-import { ArrowUp, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import IridescentPill from './studio/IridescentPill';
+import SendPill from './studio/SendPill';
 export default function Footer() {
   const home = usePathname() === '/';
   const currentYear = new Date().getFullYear();
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'done' | 'error'>(
-    'idle',
-  );
-  const [newsletterMsg, setNewsletterMsg] = useState('');
 
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterStatus('loading');
-    setNewsletterMsg('');
-    try {
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          enquiryType: 'newsletter',
-          name: newsletterEmail.split('@')[0] || 'Newsletter Subscriber',
-          email: newsletterEmail,
-          service: 'Newsletter',
-          message: 'Subscribed via website footer.',
-          sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
-          consentAccepted: true,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Subscription failed');
-      setNewsletterStatus('done');
-      setNewsletterMsg('Subscribed successfully.');
-      setNewsletterEmail('');
-    } catch (err) {
-      setNewsletterStatus('error');
-      setNewsletterMsg(err instanceof Error ? err.message : 'Unable to subscribe.');
-    }
+  const handleNewsletterSend = async (email: string) => {
+    const res = await fetch('/api/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        enquiryType: 'newsletter',
+        name: email.split('@')[0] || 'Newsletter Subscriber',
+        email,
+        service: 'Newsletter',
+        message: 'Subscribed via website footer.',
+        sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
+        consentAccepted: true,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Subscription failed');
+    return 'Subscribed successfully.';
   };
 
   return (
@@ -50,9 +35,9 @@ export default function Footer() {
             <h2 className="display">
               Have a project <em>in mind?</em>
             </h2>
-            <Link className="action" href="/contact">
-              Let’s talk <ArrowUpRight />
-            </Link>
+            <IridescentPill href="/contact" tone="dark">
+              Let’s talk
+            </IridescentPill>
           </div>
         )}
         <div className="end-links">
@@ -73,27 +58,18 @@ export default function Footer() {
             <Link href="/about">About</Link>
             <Link href="/careers">Careers</Link>
             <Link href="/blog">Insights</Link>
+            <Link href="/type-garden">Type Garden</Link>
             <a href="https://www.instagram.com/ignitex_solutions">Instagram ↗</a>
             <a href="https://www.linkedin.com/in/ignitex-solution-89324b389">LinkedIn ↗</a>
           </div>
-          <form onSubmit={handleNewsletterSubmit}>
-            <label htmlFor="news">Get our latest articles by email</label>
-            <div>
-              <input
-                type="email"
-                id="news"
-                required
-                maxLength={255}
-                placeholder="Your email"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-              />
-              <button disabled={newsletterStatus === 'loading'} aria-label="Subscribe">
-                <ArrowRight />
-              </button>
-            </div>
-            <small role="status">{newsletterMsg}</small>
-          </form>
+          <SendPill
+            id="news"
+            label="Get our latest articles by email"
+            placeholder="Your email"
+            type="email"
+            submitLabel="Subscribe"
+            onSend={handleNewsletterSend}
+          />
         </div>
         <div aria-hidden="true" className="wordmark">
           Ignite<span>X</span>

@@ -11,6 +11,7 @@ import { Brands, Portfolio } from '@/components/studio/Gallery';
 import Capabilities from '@/components/studio/Capabilities';
 import Workspace from '@/components/studio/Workspace';
 import StudioProcess from '@/components/studio/StudioProcess';
+import FocusPhrase from '@/components/studio/FocusPhrase';
 import './landing.css';
 export const metadata = meta(
   '/',
@@ -87,6 +88,7 @@ export default function Home() {
       <Workspace />
       <StudioProcess />
       <Reviews />
+      <FocusPhrase sentence="Clarity that turns visitors into customers." />
       <section className="wrap space">
         <SectionTitle href="/blog" label="All articles">
           Studio <em>insights.</em>

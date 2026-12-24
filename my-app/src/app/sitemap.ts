@@ -16,6 +16,7 @@ const corePages = [
   { path: '/careers', priority: 0.75, changeFreq: 'weekly' as const },
   { path: '/contact', priority: 0.85, changeFreq: 'monthly' as const },
   { path: '/pricing', priority: 0.9, changeFreq: 'monthly' as const },
+  { path: '/type-garden', priority: 0.75, changeFreq: 'monthly' as const },
   ...['/privacy', '/terms'].map((path) => ({ path, priority: 0.3, changeFreq: 'yearly' as const })),
 ];
 

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import TypeGarden from './TypeGarden';
 import { ServiceSchema } from '@/components/JsonLd';
 import {
   services,
@@ -172,6 +173,14 @@ export default function ServiceDetail({ path }: { path: string }) {
             ))}
             <p className="note">{cfg.technologies.join(' · ')}</p>
           </div>
+        </section>
+      )}
+      {id === 'logo' && (
+        <section className="space">
+          <SectionTitle href="/type-garden" label="Open full screen">
+            IgniteX Type <em>Garden.</em>
+          </SectionTitle>
+          <TypeGarden embedded initialText="IgniteX" />
         </section>
       )}
       {id === 'social' && (

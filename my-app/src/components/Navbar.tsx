@@ -2,8 +2,9 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
+import IridescentPill from './studio/IridescentPill';
 const links = [
   ['Work', '/work'],
   ['Services', '/services'],
@@ -42,9 +43,7 @@ export function Navbar() {
           Ignite<span>X</span>
         </Link>
         <nav aria-label="Main">{items}</nav>
-        <Link className="talk" href="/contact">
-          Let’s Talk <ArrowUpRight size={18} />
-        </Link>
+        <IridescentPill href="/contact">Let’s Talk</IridescentPill>
         <button
           className="menu"
           aria-label="Open menu"

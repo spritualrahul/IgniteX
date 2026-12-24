@@ -1,6 +1,6 @@
 import { meta, PageHead, Process, SectionTitle } from '@/components/studio/Editorial';
+import RadialCards from '@/components/studio/RadialCards';
 import { team } from '@/data/team';
-import Image from 'next/image';
 export const metadata = meta(
   '/about',
   'About IgniteX Solution — Digital Agency in Jamshedpur',
@@ -37,21 +37,19 @@ export default function About() {
           <SectionTitle href="/careers" label="Careers">
             The <em>team.</em>
           </SectionTitle>
-          <div className="team">
-            {team.map((m) => (
-              <article key={m.name}>
-                <Image
-                  width={400}
-                  height={480}
-                  sizes="(max-width:740px) 45vw,22vw"
-                  src={m.image}
-                  alt={m.name}
-                />
-                <h3>{m.name}</h3>
-                <p>{m.role}</p>
-              </article>
-            ))}
-          </div>
+          <RadialCards
+            ariaLabel="IgniteX leadership and creative team"
+            itemNoun="team member"
+            items={team.map((m) => ({
+              id: m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+              image: m.image,
+              alt: `${m.name}, ${m.role}`,
+              label: m.name.split(' ')[0],
+              title: m.name,
+              subtitle: m.role,
+              imagePosition: 'center 22%',
+            }))}
+          />
         </section>
       </div>
       <Process />

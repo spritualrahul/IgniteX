@@ -1,5 +1,6 @@
-import { meta, PageHead, Process } from '@/components/studio/Editorial';
+import { meta, PageHead, Process, SectionTitle } from '@/components/studio/Editorial';
 import { ServiceList } from '@/components/studio/Interactive';
+import TypeGarden from '@/components/studio/TypeGarden';
 import { WEBSITE_SERVICES } from '@/data/website-services';
 import { services } from '@/data/pricing';
 import Link from 'next/link';
@@ -16,6 +17,12 @@ export default function Services() {
           What we <em>do.</em>
         </PageHead>
         <ServiceList />
+        <section className="space">
+          <SectionTitle href="/type-garden" label="Open full screen">
+            IgniteX Type <em>Garden.</em>
+          </SectionTitle>
+          <TypeGarden embedded initialText="IgniteX" />
+        </section>
         <section className="space">
           <h2 className="display">Specialist services</h2>
           <div className="directory">

@@ -26,6 +26,7 @@ it('keeps all services and client projects crawlable', () => {
 });
 it('distinguishes examples from client results and ships the artwork', () => {
   expect(page).toContain('Sample data');
+  expect(page).toContain('ix-focus-stage');
   for (const file of ['meadow', 'flight', 'runner', 'development', 'support'])
     expect(existsSync('public/studio/' + file + '.webp')).toBe(true);
 });

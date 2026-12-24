@@ -9,6 +9,7 @@ import ConsentControlledSpeedInsights from '@/components/ConsentControlledSpeedI
 import Effects from './studio/Effects';
 
 const CRM_PREFIXES = ['/dashboard', '/login', '/reset-password', '/setup'];
+const STANDALONE_ROUTES = ['/type-garden'];
 
 export default function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -18,6 +19,14 @@ export default function PublicShell({ children }: { children: React.ReactNode })
 
   if (isCrmRoute) {
     return <div className="min-h-screen bg-[#f8fafc] text-slate-900">{children}</div>;
+  }
+
+  if (STANDALONE_ROUTES.includes(pathname)) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div className="studio">{children}</div>
+      </MotionConfig>
+    );
   }
 
   return (

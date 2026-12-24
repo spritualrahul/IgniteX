@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import Image from 'next/image';
@@ -17,20 +17,44 @@ import {
   type Group,
 } from '@/data/pricing';
 import { VERIFIED_CLIENT_REVIEWS } from '@/data/reviews';
+import DroppingStack, { SERVICE_STACK_CARDS } from './DroppingStack';
 
 export function ServiceList() {
   const [active, set] = useState<number | null>(0);
   const [preview, show] = useState(0);
-  const current = services[preview];
+  const [listPaused, setListPaused] = useState(false);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    };
+  }, []);
+
+  const schedulePreview = (index: number) => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      show(index);
+    }, 110);
+  };
+
   return (
-    <div className="services">
+    <div
+      className="services"
+      onMouseEnter={() => setListPaused(true)}
+      onMouseLeave={() => {
+        if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+        setListPaused(false);
+      }}
+    >
       <div>
         {services.map((s, i) => (
           <div
             className="service"
+            data-preview={preview === i}
             key={s.id}
             onMouseEnter={() => {
-              if (matchMedia('(hover:hover)').matches) show(i);
+              if (matchMedia('(hover:hover)').matches) schedulePreview(i);
             }}
           >
             <h3>
@@ -39,6 +63,7 @@ export function ServiceList() {
                 aria-controls={'service-' + i}
                 onFocus={() => show(i)}
                 onClick={() => {
+                  if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
                   show(i);
                   set(active === i ? null : i);
                 }}
@@ -62,14 +87,15 @@ export function ServiceList() {
       <noscript>
         <style>{'.services .scope[hidden]{display:block}.service button svg{display:none}'}</style>
       </noscript>
-      <aside className="preview">
-        <div>
-          <Image key={current.image} src={current.image} alt="" fill sizes="43vw" />
-        </div>
-        <p>{current.description}</p>
-        <Link className="line" href={current.href}>
-          {current.title} <ArrowUpRight />
-        </Link>
+      <aside className="services-stack">
+        <DroppingStack
+          variant="inline"
+          cards={SERVICE_STACK_CARDS}
+          activeIndex={preview}
+          onSelectIndex={show}
+          paused={listPaused}
+          autoplaySeconds={3}
+        />
       </aside>
     </div>
   );
