@@ -442,6 +442,7 @@ export const WEBSITE_SERVICES: WebsiteServiceConfig[] = [
       { slug: 'landing-page-development', label: 'Landing Page Development' },
     ],
     relatedBlogs: [
+      { slug: 'how-ignitex-built-home-furnishing-website-nivas-jamshedpur', title: 'How IgniteX Built a Home Furnishing Website for NIVAS, Jamshedpur' },
       { slug: '15-essential-features-modern-business-website', title: '15 Essential Features Every Modern Business Website Should Have' },
       { slug: 'why-businesses-should-invest-professional-website-development', title: 'Why Businesses Should Invest in Professional Website Development' },
     ],
