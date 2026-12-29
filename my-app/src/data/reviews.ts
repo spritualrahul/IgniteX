@@ -40,8 +40,8 @@ export const VERIFIED_CLIENT_REVIEWS: VerifiedClientReview[] = [
   },
   {
     id: 7,
-    author: 'Bharat CFD Solution Team',
-    role: 'Co Founders, Ankit Raj',
+    author: 'Sandeep Rai',
+    role: 'CEO, Bharat CFD Solution',
     projectTag: 'bharatcfdsolution.com',
     logo: '/images/partners/bharat-cfd.svg',
     ratingValue: 5,

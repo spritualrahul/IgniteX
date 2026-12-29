@@ -138,8 +138,8 @@ const projects: PortfolioProject[] = [
     technologies: ['Next.js', 'Tailwind CSS', 'Technical SEO', 'Responsive Design'],
     testimonial: {
       text: 'IgniteX built a clean, professional website that presents our CFD services with clarity. It has helped us establish a strong online presence and reach the right clients.',
-      author: 'Bharat CFD Solution Team',
-      role: 'Founders, Bharat CFD Solution',
+      author: 'Sandeep Rai',
+      role: 'CEO, Bharat CFD Solution',
     },
   },
   {

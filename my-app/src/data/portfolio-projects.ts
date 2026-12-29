@@ -218,13 +218,13 @@ export const VERIFIED_CASE_STUDIES: VerifiedCaseStudy[] = [
     technologies: ['Next.js', 'Tailwind CSS', 'Technical SEO'],
     outcomes: [
       'Live corporate website deployed at bharatcfdsolution.com for industrial and engineering buyers.',
-      'Co-founders highlight clear service presentation and strong online presence establishment.',
+      'CEO Sandeep Rai highlights clear service presentation and strong online presence establishment.',
     ],
     scopeNote: 'Live engineering consulting website verified at bharatcfdsolution.com.',
     verifiedQuote: {
       text: 'From understanding my business requirements to translating my vision into a professional and visually appealing website, the team demonstrated excellent creativity, technical expertise, dedication, and attention to detail.',
-      author: 'Bharat CFD Solution Team',
-      role: 'Co Founders, Ankit Raj',
+      author: 'Sandeep Rai',
+      role: 'CEO, Bharat CFD Solution',
     },
     categories: ['corporate-website-development', 'business-website-development', 'website-development'],
   },

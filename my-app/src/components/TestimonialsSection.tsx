@@ -41,8 +41,8 @@ const testimonials: Testimonial[] = [
   },
   {
     id: 7,
-    name: 'Bharat CFD Solution Team',
-    role: 'Co Founders, Ankit Raj',
+    name: 'Sandeep Rai',
+    role: 'CEO, Bharat CFD Solution',
     projectTag: 'bharatcfdsolution.com',
     logo: '/images/partners/bharat-cfd.svg',
     content:
