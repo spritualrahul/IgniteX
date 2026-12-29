@@ -61,6 +61,17 @@
   }
 }
 
+.testimonial-marquee-track {
+  will-change: transform;
+  animation: scroll-marquee-left 18s linear infinite;
+}
+
+.testimonial-marquee-track:hover,
+.testimonial-marquee-track:focus-within,
+.testimonial-marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
 @keyframes scroll-testimonials {
   0% {
     transform: translateX(0);

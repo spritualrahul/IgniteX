@@ -168,6 +168,7 @@ export default function TestimonialsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionMotion(sectionRef);
   const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <section
@@ -246,13 +247,10 @@ export default function TestimonialsSection() {
         />
 
         <div
-          className={`flex w-max items-stretch hover:[animation-play-state:paused] ${
-            isPaused ? '[animation-play-state:paused]' : ''
-          }`}
-          style={{
-            willChange: 'transform',
-            animation: 'scroll-marquee-left 18s linear infinite',
-          }}
+          className="testimonial-marquee-track flex w-max items-stretch"
+          data-paused={isPaused || isHovered}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
         >
           <div className="flex shrink-0 items-stretch gap-5 pr-5">
             {testimonials.map((testimonial) => (
